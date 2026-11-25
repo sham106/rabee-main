@@ -1,0 +1,6 @@
+{
+  "name": "RABEE – Delivery & Logistics Mauritius",
+  "description": "Reliable delivery and logistics solutions across Mauritius, featuring a corporate portal and a mobile-first Driver Parcel Payment Verification portal.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
