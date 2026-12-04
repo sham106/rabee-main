@@ -5,13 +5,14 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-rabee-petrol: #0F3842;
-  --color-rabee-petrol-dark: #0A272E;
-  --color-rabee-charcoal: #10191C;
-  --color-rabee-canvas: #FCFCFA;
-  --color-rabee-mist: #EFF3F4;
-  --color-rabee-gold: #D99B26;
-  --color-rabee-gold-hover: #C28618;
+  --color-rabee-black: #111315;
+  --color-rabee-jet: #090A0B;
+  --color-rabee-ink: #181B1E;
+  --color-rabee-white: #FFFFFF;
+  --color-rabee-mist: #F4F4F6;
+  --color-rabee-red: #E30613;
+  --color-rabee-red-hover: #C10510;
+  --color-rabee-crimson: #9A040C;
 }
 
 @layer base {
@@ -24,14 +25,14 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-rabee-canvas);
-    color: var(--color-rabee-charcoal);
+    background-color: var(--color-rabee-white);
+    color: var(--color-rabee-ink);
     scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    color: var(--color-rabee-petrol);
+    color: var(--color-rabee-black);
   }
 
   @media (prefers-reduced-motion: reduce) {

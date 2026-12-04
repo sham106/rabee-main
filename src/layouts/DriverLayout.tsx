@@ -14,21 +14,21 @@ export function DriverLayout() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#EFF3F4] text-[#10191C]">
-      <header className="sticky top-0 z-30 h-14 bg-[#0F3842] text-[#FCFCFA] border-b border-[#0A272E]">
+    <div className="min-h-screen flex flex-col bg-[#F4F4F6] text-[#181B1E]">
+      <header className="sticky top-0 z-30 h-14 bg-[#C10510] text-[#FFFFFF] border-b border-[#9A040C]">
         <div className="max-w-3xl mx-auto px-4 h-full flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <Link
               to={isAuthenticated ? '/driver/track-pay' : '/driver/login'}
-              className="focus-visible:outline-2 focus-visible:outline-[#D99B26] rounded-sm shrink-0"
+              className="focus-visible:outline-2 focus-visible:outline-[#FFFFFF] rounded-sm shrink-0"
               aria-label="RABEE Driver Portal"
             >
               <BrandMark variant="light" className="text-base" />
             </Link>
-            <span className="text-[#FCFCFA]/35 select-none" aria-hidden="true">
+            <span className="text-[#FFFFFF]/45 select-none" aria-hidden="true">
               /
             </span>
-            <span className="text-xs font-medium text-[#FCFCFA]/85 truncate">
+            <span className="text-xs font-medium text-[#FFFFFF]/90 truncate">
               Driver Portal
             </span>
           </div>
@@ -36,22 +36,22 @@ export function DriverLayout() {
           <div className="flex items-center gap-2 shrink-0">
             {isAuthenticated ? (
               <>
-                <span className="hidden sm:inline text-xs text-[#FCFCFA]/75 truncate max-w-[180px]">
+                <span className="hidden sm:inline text-xs text-[#FFFFFF]/85 truncate max-w-[180px]">
                   {driver?.identifier}
                 </span>
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="inline-flex items-center gap-1.5 px-3 min-h-[40px] text-xs font-medium text-[#FCFCFA] hover:bg-[#FCFCFA]/10 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D99B26]"
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[40px] text-xs font-medium text-[#FFFFFF] hover:bg-[#FFFFFF]/15 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFFFFF]"
                 >
-                  <LogOut className="w-3.5 h-3.5 text-[#D99B26]" aria-hidden="true" />
+                  <LogOut className="w-3.5 h-3.5 text-[#FFFFFF]" aria-hidden="true" />
                   <span>Sign Out</span>
                 </button>
               </>
             ) : (
               <Link
                 to="/"
-                className="inline-flex items-center gap-1.5 px-3 min-h-[40px] text-xs font-medium text-[#FCFCFA]/85 hover:text-[#FCFCFA] hover:bg-[#FCFCFA]/10 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#D99B26]"
+                className="inline-flex items-center gap-1.5 px-3 min-h-[40px] text-xs font-medium text-[#FFFFFF]/90 hover:text-[#FFFFFF] hover:bg-[#FFFFFF]/15 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#FFFFFF]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Public Site</span>

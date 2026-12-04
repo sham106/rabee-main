@@ -97,13 +97,13 @@ export default function DriverLogin() {
   return (
     <div className="flex-1 flex items-center justify-center px-4 py-10 sm:py-14">
       <div className="w-full max-w-md">
-        <div className="bg-[#FCFCFA] border border-[#0F3842]/12 rounded-xl p-6 sm:p-8 shadow-xs">
+        <div className="bg-[#FFFFFF] border border-[#111315]/12 rounded-xl p-6 sm:p-8 shadow-xs">
           <div className="mb-7">
             <BrandMark />
-            <h1 className="mt-5 text-2xl font-bold text-[#0F3842] tracking-tight">
+            <h1 className="mt-5 text-2xl font-bold text-[#111315] tracking-tight">
               {needsInitialSetup ? 'Initialize Driver Access' : 'Driver Portal Sign In'}
             </h1>
-            <p className="mt-1.5 text-sm text-[#10191C]/75 leading-relaxed">
+            <p className="mt-1.5 text-sm text-[#181B1E]/75 leading-relaxed">
               {needsInitialSetup
                 ? 'Set the shared driver username and password once. Share these login details with your drivers.'
                 : 'Enter the driver login details provided by RABEE operations to access the parcel payment verification portal.'}
@@ -112,8 +112,8 @@ export default function DriverLogin() {
 
           {isLoadingStatus && (
             <div className="py-10 flex flex-col items-center justify-center text-center gap-3">
-              <Loader2 className="w-6 h-6 animate-spin text-[#0F3842]" aria-hidden="true" />
-              <p className="text-sm text-[#10191C]/75">Checking portal status...</p>
+              <Loader2 className="w-6 h-6 animate-spin text-[#111315]" aria-hidden="true" />
+              <p className="text-sm text-[#181B1E]/75">Checking portal status...</p>
             </div>
           )}
 
@@ -132,7 +132,7 @@ export default function DriverLogin() {
               <div>
                 <label
                   htmlFor="setup-username"
-                  className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                  className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                 >
                   Shared Driver Username or Email
                 </label>
@@ -149,7 +149,7 @@ export default function DriverLogin() {
                       message: 'Must be at least 3 characters.',
                     },
                   })}
-                  className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-lg text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                  className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-lg text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                   placeholder="e.g. driver@rabee.mu"
                 />
                 {setupForm.formState.errors.username && (
@@ -162,7 +162,7 @@ export default function DriverLogin() {
               <div>
                 <label
                   htmlFor="setup-password"
-                  className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                  className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                 >
                   Driver Password
                 </label>
@@ -179,14 +179,14 @@ export default function DriverLogin() {
                         message: 'Password must be at least 8 characters.',
                       },
                     })}
-                    className="w-full pl-3.5 pr-12 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-lg text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                    className="w-full pl-3.5 pr-12 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-lg text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                     placeholder="Minimum 8 characters"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#10191C]/65 hover:text-[#0F3842] rounded-md"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#181B1E]/65 hover:text-[#111315] rounded-md"
                   >
                     {showPassword ? (
                       <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -205,7 +205,7 @@ export default function DriverLogin() {
               <div>
                 <label
                   htmlFor="setup-confirm-password"
-                  className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                  className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                 >
                   Confirm Password
                 </label>
@@ -219,7 +219,7 @@ export default function DriverLogin() {
                     validate: (val) =>
                       val === setupForm.getValues('password') || 'Passwords do not match.',
                   })}
-                  className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-lg text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                  className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-lg text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                   placeholder="Re-enter password"
                 />
                 {setupForm.formState.errors.confirmPassword && (
@@ -232,9 +232,9 @@ export default function DriverLogin() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#FCFCFA] bg-[#0F3842] hover:bg-[#0A272E] disabled:opacity-60 rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99B26]"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#FFFFFF] bg-[#E30613] hover:bg-[#C10510] disabled:opacity-60 rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315]"
               >
-                <KeyRound className="w-4 h-4 text-[#D99B26]" aria-hidden="true" />
+                <KeyRound className="w-4 h-4 text-[#FFFFFF]" aria-hidden="true" />
                 <span>{isSubmitting ? 'Saving Credentials...' : 'Save & Enter Portal'}</span>
               </button>
             </form>
@@ -245,7 +245,7 @@ export default function DriverLogin() {
               <div>
                 <label
                   htmlFor="driver-identifier"
-                  className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                  className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                 >
                   Driver Username or Email
                 </label>
@@ -262,7 +262,7 @@ export default function DriverLogin() {
                       message: 'Enter at least 3 characters.',
                     },
                   })}
-                  className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-lg text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                  className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-lg text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                   placeholder="Issued driver username or email"
                 />
                 {loginForm.formState.errors.identifier && (
@@ -275,7 +275,7 @@ export default function DriverLogin() {
               <div>
                 <label
                   htmlFor="driver-password"
-                  className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                  className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                 >
                   Password
                 </label>
@@ -292,14 +292,14 @@ export default function DriverLogin() {
                         message: 'Password must be at least 6 characters.',
                       },
                     })}
-                    className="w-full pl-3.5 pr-12 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-lg text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                    className="w-full pl-3.5 pr-12 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-lg text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                     placeholder="Enter issued password"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#10191C]/65 hover:text-[#0F3842] rounded-md"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#181B1E]/65 hover:text-[#111315] rounded-md"
                   >
                     {showPassword ? (
                       <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -318,15 +318,15 @@ export default function DriverLogin() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#FCFCFA] bg-[#0F3842] hover:bg-[#0A272E] disabled:opacity-60 rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99B26]"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#FFFFFF] bg-[#111315] hover:bg-[#090A0B] disabled:opacity-60 rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
               >
-                <Lock className="w-4 h-4 text-[#D99B26]" aria-hidden="true" />
+                <Lock className="w-4 h-4 text-[#FF4D55]" aria-hidden="true" />
                 <span>{isSubmitting ? 'Signing In...' : 'Sign In'}</span>
               </button>
             </form>
           )}
 
-          <p className="mt-5 pt-4 border-t border-[#0F3842]/10 text-xs text-[#10191C]/70 leading-relaxed">
+          <p className="mt-5 pt-4 border-t border-[#111315]/10 text-xs text-[#181B1E]/70 leading-relaxed">
             No account registration is required. Driver access credentials are issued and
             managed directly by RABEE operations.
           </p>

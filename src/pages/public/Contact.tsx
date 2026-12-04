@@ -83,16 +83,16 @@ export default function Contact() {
   return (
     <div>
       {/* Header */}
-      <section className="border-b border-[#0F3842]/10 bg-[#EFF3F4]">
+      <section className="border-b border-[#111315]/10 bg-[#F4F4F6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-16 lg:py-20">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-[0.03em] text-[#94660E] mb-2.5">
+            <p className="text-xs font-semibold tracking-[0.03em] text-[#C10510] mb-2.5">
               Contact RABEE
             </p>
-            <h1 className="text-[clamp(1.85rem,5vw,3rem)] font-bold tracking-tight text-[#0F3842] leading-[1.1] text-balance">
+            <h1 className="text-[clamp(1.85rem,5vw,3rem)] font-bold tracking-tight text-[#111315] leading-[1.1] text-balance">
               Arrange a pickup or speak directly with our team.
             </h1>
-            <p className="mt-3.5 sm:mt-5 text-[15px] sm:text-lg text-[#10191C]/80 leading-relaxed max-w-[60ch]">
+            <p className="mt-3.5 sm:mt-5 text-[15px] sm:text-lg text-[#181B1E]/80 leading-relaxed max-w-[60ch]">
               Reach out for express parcel delivery, scheduled business runs, or door-to-door
               distribution across Mauritius.
             </p>
@@ -101,27 +101,27 @@ export default function Contact() {
       </section>
 
       {/* Main Content */}
-      <section className="py-8 sm:py-16 lg:py-20 bg-[#FCFCFA]">
+      <section className="py-8 sm:py-16 lg:py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Contact Information Placeholders (Second on mobile so form is reachable immediately) */}
           <aside className="order-2 lg:order-1 lg:col-span-5 space-y-6 sm:space-y-8">
             <div>
-              <h2 className="text-xl font-bold text-[#0F3842] mb-2.5 sm:mb-3">
+              <h2 className="text-xl font-bold text-[#111315] mb-2.5 sm:mb-3">
                 Office &amp; Direct Channels
               </h2>
-              <p className="text-sm text-[#10191C]/75 leading-relaxed">
+              <p className="text-sm text-[#181B1E]/75 leading-relaxed">
                 {CONTACT_PLACEHOLDERS.notice}
               </p>
             </div>
 
-            <div className="space-y-5 sm:space-y-6 pt-2 border-t border-[#0F3842]/10">
+            <div className="space-y-5 sm:space-y-6 pt-2 border-t border-[#111315]/10">
               <div className="flex items-start gap-3.5 pt-3 sm:pt-4">
-                <MapPin className="w-5 h-5 text-[#94660E] shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="w-5 h-5 text-[#C10510] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0F3842]">
+                  <h3 className="text-sm font-semibold text-[#111315]">
                     {CONTACT_PLACEHOLDERS.officeLabel}
                   </h3>
-                  <p className="mt-1 text-sm text-[#10191C]/80">
+                  <p className="mt-1 text-sm text-[#181B1E]/80">
                     {CONTACT_PLACEHOLDERS.addressLines[0]}
                     <br />
                     {CONTACT_PLACEHOLDERS.addressLines[1]}
@@ -130,30 +130,30 @@ export default function Contact() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-[#94660E] shrink-0 mt-0.5" aria-hidden="true" />
+                <Phone className="w-5 h-5 text-[#C10510] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0F3842]">Telephone</h3>
-                  <p className="mt-1 text-sm text-[#10191C]/80 tabular-nums">
+                  <h3 className="text-sm font-semibold text-[#111315]">Telephone</h3>
+                  <p className="mt-1 text-sm text-[#181B1E]/80 tabular-nums">
                     {CONTACT_PLACEHOLDERS.phonePlaceholder}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Mail className="w-5 h-5 text-[#94660E] shrink-0 mt-0.5" aria-hidden="true" />
+                <Mail className="w-5 h-5 text-[#C10510] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0F3842]">Email</h3>
-                  <p className="mt-1 text-sm text-[#10191C]/80 break-all">
+                  <h3 className="text-sm font-semibold text-[#111315]">Email</h3>
+                  <p className="mt-1 text-sm text-[#181B1E]/80 break-all">
                     {CONTACT_PLACEHOLDERS.emailPlaceholder}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-[#94660E] shrink-0 mt-0.5" aria-hidden="true" />
+                <Clock className="w-5 h-5 text-[#C10510] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-sm font-semibold text-[#0F3842]">Office Hours</h3>
-                  <p className="mt-1 text-sm text-[#10191C]/80 tabular-nums">
+                  <h3 className="text-sm font-semibold text-[#111315]">Office Hours</h3>
+                  <p className="mt-1 text-sm text-[#181B1E]/80 tabular-nums">
                     {CONTACT_PLACEHOLDERS.hoursPlaceholder}
                   </p>
                 </div>
@@ -163,12 +163,12 @@ export default function Contact() {
 
           {/* Contact Enquiry Form (First on mobile for immediate access) */}
           <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="bg-[#FCFCFA] border border-[#0F3842]/12 rounded-xl p-5 sm:p-8">
-              <h2 className="text-xl font-semibold text-[#0F3842] mb-1">
+            <div className="bg-[#FFFFFF] border border-[#111315]/12 rounded-xl p-5 sm:p-8">
+              <h2 className="text-xl font-semibold text-[#111315] mb-1">
                 Send an Enquiry
               </h2>
-              <p className="text-sm text-[#10191C]/75 mb-6">
-                Fields marked with <span className="text-[#B91C1C]">*</span> are required.
+              <p className="text-sm text-[#181B1E]/75 mb-6">
+                Fields marked with <span className="text-[#C10510]">*</span> are required.
               </p>
 
               {submitState.status === 'success' && (
@@ -196,9 +196,9 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-fullName"
-                      className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                     >
-                      Full Name <span className="text-[#B91C1C]">*</span>
+                      Full Name <span className="text-[#C10510]">*</span>
                     </label>
                     <input
                       id="contact-fullName"
@@ -212,11 +212,11 @@ export default function Contact() {
                           message: 'Name must be at least 2 characters.',
                         },
                       })}
-                      className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-md text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                      className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-md text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                       placeholder="Your name"
                     />
                     {errors.fullName && (
-                      <p role="alert" className="mt-1.5 text-xs text-[#B91C1C]">
+                      <p role="alert" className="mt-1.5 text-xs text-[#C10510]">
                         {errors.fullName.message}
                       </p>
                     )}
@@ -225,7 +225,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-company"
-                      className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                     >
                       Company / Organisation
                     </label>
@@ -234,7 +234,7 @@ export default function Contact() {
                       type="text"
                       autoComplete="organization"
                       {...register('company')}
-                      className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-md text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                      className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-md text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                       placeholder="Optional"
                     />
                   </div>
@@ -244,9 +244,9 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                     >
-                      Email Address <span className="text-[#B91C1C]">*</span>
+                      Email Address <span className="text-[#C10510]">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -260,11 +260,11 @@ export default function Contact() {
                           message: 'Please enter a valid email address.',
                         },
                       })}
-                      className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-md text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                      className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-md text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                       placeholder="name@company.com"
                     />
                     {errors.email && (
-                      <p role="alert" className="mt-1.5 text-xs text-[#B91C1C]">
+                      <p role="alert" className="mt-1.5 text-xs text-[#C10510]">
                         {errors.email.message}
                       </p>
                     )}
@@ -273,7 +273,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                     >
                       Phone Number
                     </label>
@@ -288,11 +288,11 @@ export default function Contact() {
                           message: 'Please enter a valid phone number.',
                         },
                       })}
-                      className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-md text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                      className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-md text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                       placeholder="+230 ..."
                     />
                     {errors.phone && (
-                      <p role="alert" className="mt-1.5 text-xs text-[#B91C1C]">
+                      <p role="alert" className="mt-1.5 text-xs text-[#C10510]">
                         {errors.phone.message}
                       </p>
                     )}
@@ -302,9 +302,9 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                    className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                   >
-                    Subject <span className="text-[#B91C1C]">*</span>
+                    Subject <span className="text-[#C10510]">*</span>
                   </label>
                   <input
                     id="contact-subject"
@@ -317,11 +317,11 @@ export default function Contact() {
                         message: 'Subject must be at least 3 characters.',
                       },
                     })}
-                    className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-md text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                    className="w-full px-3.5 py-3 min-h-[48px] text-base sm:text-sm bg-white border border-[#111315]/20 rounded-md text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                     placeholder="e.g., Commercial Parcel Delivery Enquiry"
                   />
                   {errors.subject && (
-                    <p role="alert" className="mt-1.5 text-xs text-[#B91C1C]">
+                    <p role="alert" className="mt-1.5 text-xs text-[#C10510]">
                       {errors.subject.message}
                     </p>
                   )}
@@ -330,9 +330,9 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-semibold uppercase tracking-wide text-[#0F3842] mb-1.5"
+                    className="block text-xs font-semibold uppercase tracking-wide text-[#111315] mb-1.5"
                   >
-                    Message <span className="text-[#B91C1C]">*</span>
+                    Message <span className="text-[#C10510]">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -345,11 +345,11 @@ export default function Contact() {
                         message: 'Please provide at least 15 characters describing your enquiry.',
                       },
                     })}
-                    className="w-full px-3.5 py-3 text-base sm:text-sm bg-white border border-[#0F3842]/20 rounded-md text-[#10191C] placeholder:text-[#10191C]/40 focus:outline-none focus:border-[#0F3842] focus:ring-2 focus:ring-[#0F3842]/15"
+                    className="w-full px-3.5 py-3 text-base sm:text-sm bg-white border border-[#111315]/20 rounded-md text-[#181B1E] placeholder:text-[#181B1E]/40 focus:outline-none focus:border-[#111315] focus:ring-2 focus:ring-[#111315]/15"
                     placeholder="Share details of your delivery or logistics enquiry..."
                   />
                   {errors.message && (
-                    <p role="alert" className="mt-1.5 text-xs text-[#B91C1C]">
+                    <p role="alert" className="mt-1.5 text-xs text-[#C10510]">
                       {errors.message.message}
                     </p>
                   )}
@@ -359,7 +359,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={submitState.status === 'submitting'}
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 min-h-[48px] text-sm font-semibold text-[#FCFCFA] bg-[#0F3842] hover:bg-[#0A272E] disabled:opacity-60 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99B26]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 min-h-[48px] text-sm font-semibold text-[#FFFFFF] bg-[#E30613] hover:bg-[#C10510] disabled:opacity-60 rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315]"
                   >
                     {submitState.status === 'submitting' ? 'Sending Enquiry...' : 'Submit Enquiry'}
                   </button>

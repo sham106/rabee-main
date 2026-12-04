@@ -36,6 +36,7 @@ export interface DispatchStage {
 
 export const SITE_IMAGES = {
   heroFleet: '/src/assets/images/hero_logistics_fleet_1795463482475.jpg',
+  heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
   expressCourier: '/src/assets/images/service_express_courier_1795463481828.jpg',
   businessFreight: '/src/assets/images/service_business_freight_1795463483458.jpg',
   lastMileDispatch: '/src/assets/images/service_last_mile_dispatch_1795463482603.jpg',

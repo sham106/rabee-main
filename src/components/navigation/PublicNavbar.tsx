@@ -13,12 +13,12 @@ export function PublicNavbar() {
   }, [location.pathname]);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FCFCFA]/95 backdrop-blur-md border-b border-[#0F3842]/10">
+    <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#111315]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <Link
           to="/"
-          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D99B26] rounded-sm shrink-0"
+          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E30613] rounded-sm shrink-0"
           aria-label="RABEE Home"
         >
           <BrandMark />
@@ -34,8 +34,8 @@ export function PublicNavbar() {
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 ${
                   isActive
-                    ? 'text-[#0F3842] border-[#D99B26]'
-                    : 'text-[#10191C]/75 border-transparent hover:text-[#0F3842] hover:border-[#0F3842]/25'
+                    ? 'text-[#111315] border-[#E30613]'
+                    : 'text-[#181B1E]/75 border-transparent hover:text-[#111315] hover:border-[#111315]/25'
                 }`
               }
             >
@@ -48,9 +48,9 @@ export function PublicNavbar() {
         <div className="hidden md:flex items-center shrink-0">
           <Link
             to="/driver/login"
-            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-semibold tracking-wide text-[#FCFCFA] bg-[#0F3842] hover:bg-[#0A272E] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99B26]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-semibold tracking-wide text-[#FFFFFF] bg-[#111315] hover:bg-[#090A0B] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
           >
-            <ShieldCheck className="w-4 h-4 text-[#D99B26] shrink-0" aria-hidden="true" />
+            <ShieldCheck className="w-4 h-4 text-[#FF4D55] shrink-0" aria-hidden="true" />
             <span>Driver Portal</span>
           </Link>
         </div>
@@ -62,7 +62,7 @@ export function PublicNavbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-public-nav"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-[#0F3842] hover:bg-[#EFF3F4] rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-[#D99B26]"
+          className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-[#111315] hover:bg-[#F4F4F6] rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-[#E30613]"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -72,7 +72,7 @@ export function PublicNavbar() {
       {mobileOpen && (
         <div
           id="mobile-public-nav"
-          className="md:hidden border-t border-[#0F3842]/10 bg-[#FCFCFA]/98 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2 shadow-xl"
+          className="md:hidden border-t border-[#111315]/10 bg-[#FFFFFF]/98 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2 shadow-xl"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {PUBLIC_NAV_LINKS.map((item) => {
@@ -87,13 +87,13 @@ export function PublicNavbar() {
                   onClick={() => setMobileOpen(false)}
                   className={`px-3.5 py-3 min-h-[48px] flex items-center justify-between text-base font-medium rounded-lg transition-colors ${
                     isActive
-                      ? 'bg-[#EFF3F4] text-[#0F3842] font-semibold'
-                      : 'text-[#10191C]/85 hover:bg-[#EFF3F4]/60 hover:text-[#0F3842]'
+                      ? 'bg-[#F4F4F6] text-[#111315] font-semibold'
+                      : 'text-[#181B1E]/85 hover:bg-[#F4F4F6]/60 hover:text-[#111315]'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="text-xs font-mono text-[#94660E]" aria-hidden="true">
+                    <span className="text-xs font-mono text-[#C10510]" aria-hidden="true">
                       Current
                     </span>
                   )}
@@ -101,20 +101,20 @@ export function PublicNavbar() {
               );
             })}
           </nav>
-          <div className="pt-3 mt-2 border-t border-[#0F3842]/10 grid grid-cols-1 gap-2.5">
+          <div className="pt-3 mt-2 border-t border-[#111315]/10 grid grid-cols-1 gap-2.5">
             <Link
               to="/contact?subject=Delivery+Request"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center px-4 py-3 min-h-[48px] text-sm font-semibold text-[#10191C] bg-[#D99B26] hover:bg-[#C28618] rounded-lg transition-colors"
+              className="w-full inline-flex items-center justify-center px-4 py-3 min-h-[48px] text-sm font-semibold text-[#FFFFFF] bg-[#E30613] hover:bg-[#C10510] rounded-lg transition-colors"
             >
               <span>Schedule a Delivery</span>
             </Link>
             <Link
               to="/driver/login"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] text-sm font-semibold text-[#FCFCFA] bg-[#0F3842] hover:bg-[#0A272E] rounded-lg transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] text-sm font-semibold text-[#FFFFFF] bg-[#111315] hover:bg-[#090A0B] rounded-lg transition-colors"
             >
-              <ShieldCheck className="w-4 h-4 text-[#D99B26]" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-[#FF4D55]" aria-hidden="true" />
               <span>Driver Portal</span>
             </Link>
           </div>
