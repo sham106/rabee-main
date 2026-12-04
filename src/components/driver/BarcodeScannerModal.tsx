@@ -116,17 +116,17 @@ export function BarcodeScannerModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="scanner-dialog-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0E1F33]/80 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0A272E]/80 backdrop-blur-xs p-0 sm:p-4"
     >
-      <div className="w-full sm:max-w-lg bg-[#FAFAF8] rounded-t-2xl sm:rounded-xl border border-[#142B45]/15 overflow-hidden shadow-xl">
-        <div className="bg-[#142B45] text-[#FAFAF8]">
+      <div className="w-full sm:max-w-lg bg-[#FCFCFA] rounded-t-2xl sm:rounded-xl border border-[#0F3842]/15 overflow-hidden shadow-xl">
+        <div className="bg-[#0F3842] text-[#FCFCFA]">
           <div className="sm:hidden pt-2.5 flex justify-center" aria-hidden="true">
-            <span className="w-10 h-1 rounded-full bg-[#FAFAF8]/30" />
+            <span className="w-10 h-1 rounded-full bg-[#FCFCFA]/30" />
           </div>
           <div className="px-5 py-3.5 sm:py-4 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <Camera className="w-5 h-5 text-[#E87932]" aria-hidden="true" />
-              <h2 id="scanner-dialog-title" className="text-base font-semibold text-[#FAFAF8]">
+              <Camera className="w-5 h-5 text-[#D99B26]" aria-hidden="true" />
+              <h2 id="scanner-dialog-title" className="text-base font-semibold text-[#FCFCFA]">
                 Scan Parcel Barcode
               </h2>
             </div>
@@ -134,7 +134,7 @@ export function BarcodeScannerModal({
               type="button"
               onClick={onClose}
               aria-label="Close barcode scanner"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-md text-[#FAFAF8]/80 hover:text-[#FAFAF8] hover:bg-[#FAFAF8]/10 transition-colors"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-md text-[#FCFCFA]/80 hover:text-[#FCFCFA] hover:bg-[#FCFCFA]/10 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -144,16 +144,16 @@ export function BarcodeScannerModal({
         <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4">
           {cameraState !== 'error' && (
             <>
-              <p className="text-sm text-[#252B33]/80">
+              <p className="text-sm text-[#10191C]/80">
                 Position the parcel barcode within the camera frame. Detection happens
                 automatically.
               </p>
 
-              <div className="relative w-full aspect-[4/3] bg-[#0E1F33] rounded-xl overflow-hidden border border-[#142B45]/15">
+              <div className="relative w-full aspect-[4/3] bg-[#0A272E] rounded-xl overflow-hidden border border-[#0F3842]/15">
                 <div id="rabee-qr-reader" className="w-full h-full" />
                 {cameraState === 'initializing' && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#142B45] text-[#FAFAF8] p-4 text-center">
-                    <div className="w-7 h-7 border-2 border-[#E87932] border-t-transparent rounded-full animate-spin mb-3" />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0F3842] text-[#FCFCFA] p-4 text-center">
+                    <div className="w-7 h-7 border-2 border-[#D99B26] border-t-transparent rounded-full animate-spin mb-3" />
                     <p className="text-sm font-medium">Requesting camera access...</p>
                   </div>
                 )}
@@ -176,7 +176,7 @@ export function BarcodeScannerModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#142B45] bg-[#F0F2F4] hover:bg-[#E2E6EB] rounded-lg transition-colors"
+            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#0F3842] bg-[#EFF3F4] hover:bg-[#E1E8EA] rounded-lg transition-colors"
           >
             <Keyboard className="w-4 h-4" aria-hidden="true" />
             <span>Enter Barcode Manually</span>

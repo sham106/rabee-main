@@ -5,7 +5,7 @@ import { PublicFooter } from '../components/navigation/PublicFooter';
 
 export function PublicLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#252B33]">
+    <div className="min-h-screen flex flex-col bg-[#FCFCFA] text-[#10191C]">
       <PublicNavbar />
       <main className="flex-1">
         <Outlet />

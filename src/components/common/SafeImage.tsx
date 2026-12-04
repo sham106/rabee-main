@@ -21,10 +21,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#F0F2F4] border border-[#142B45]/10 text-[#142B45]/60 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#EFF3F4] border border-[#0F3842]/10 text-[#0F3842]/60 p-6 text-center ${className}`}
       >
-        <Package className="w-8 h-8 mb-2 text-[#142B45]/40" aria-hidden="true" />
-        <span className="text-xs font-medium text-[#252B33]/70 max-w-xs">{alt}</span>
+        <Package className="w-8 h-8 mb-2 text-[#0F3842]/40" aria-hidden="true" />
+        <span className="text-xs font-medium text-[#10191C]/70 max-w-xs">{alt}</span>
       </div>
     );
   }

@@ -14,7 +14,7 @@ const STATUS_META = {
     headline: 'Payment Received',
     defaultBody: 'Payment for this parcel has been confirmed.',
     containerClass: 'bg-[#ECFDF5] border-[#86EFAC]',
-    headerBgClass: 'bg-[#15803D] text-[#FAFAF8]',
+    headerBgClass: 'bg-[#15803D] text-[#FCFCFA]',
     textClass: 'text-[#14532D]',
     Icon: CheckCircle2,
   },
@@ -23,7 +23,7 @@ const STATUS_META = {
     headline: 'Payment Outstanding',
     defaultBody: 'Payment has not been received for this parcel.',
     containerClass: 'bg-[#FEF2F2] border-[#FCA5A5]',
-    headerBgClass: 'bg-[#B91C1C] text-[#FAFAF8]',
+    headerBgClass: 'bg-[#B91C1C] text-[#FCFCFA]',
     textClass: 'text-[#7F1D1D]',
     Icon: XCircle,
   },
@@ -33,7 +33,7 @@ const STATUS_META = {
     defaultBody:
       'Payment status could not be confirmed. Contact the RABEE office before proceeding.',
     containerClass: 'bg-[#FFFBEB] border-[#FCD34D]',
-    headerBgClass: 'bg-[#B45309] text-[#FAFAF8]',
+    headerBgClass: 'bg-[#B45309] text-[#FCFCFA]',
     textClass: 'text-[#78350F]',
     Icon: AlertTriangle,
   },
@@ -83,16 +83,16 @@ export function PaymentStatusCard({
 
         <dl className="pt-4 border-t border-black/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
           <div>
-            <dt className="text-xs font-medium text-[#252B33]/70">Parcel Barcode</dt>
-            <dd className="mt-0.5 font-mono font-semibold text-[#142B45] tabular-nums break-all">
+            <dt className="text-xs font-medium text-[#10191C]/70">Parcel Barcode</dt>
+            <dd className="mt-0.5 font-mono font-semibold text-[#0F3842] tabular-nums break-all">
               {result.barcode}
             </dd>
           </div>
 
           {formattedPaymentDate && (
             <div>
-              <dt className="text-xs font-medium text-[#252B33]/70">Payment Date</dt>
-              <dd className="mt-0.5 font-mono font-medium text-[#142B45] tabular-nums">
+              <dt className="text-xs font-medium text-[#10191C]/70">Payment Date</dt>
+              <dd className="mt-0.5 font-mono font-medium text-[#0F3842] tabular-nums">
                 {formattedPaymentDate}
               </dd>
             </div>
@@ -100,10 +100,10 @@ export function PaymentStatusCard({
 
           {formattedVerifiedAt && (
             <div className="sm:col-span-2">
-              <dt className="text-xs font-medium text-[#252B33]/70">
+              <dt className="text-xs font-medium text-[#10191C]/70">
                 Last Successful Verification
               </dt>
-              <dd className="mt-0.5 font-mono font-medium text-[#142B45] tabular-nums">
+              <dd className="mt-0.5 font-mono font-medium text-[#0F3842] tabular-nums">
                 {formattedVerifiedAt}
               </dd>
             </div>

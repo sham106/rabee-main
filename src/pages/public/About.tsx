@@ -8,59 +8,59 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 export default function About() {
   useDocumentTitle(
-    'About Us – RABEE Delivery & Logistics',
-    'Learn about RABEE, our mission, vision, core values, and disciplined approach to delivery and logistics in Mauritius.'
+    'About RABEE – On-Time Door-to-Door Delivery in Mauritius',
+    'Learn how RABEE delivers quick parcel dispatch, zero delays, courteous service, and reliable door-to-door arrival across Mauritius.'
   );
 
   return (
     <div>
       {/* Editorial Page Header */}
-      <section className="border-b border-[#142B45]/10 bg-[#F0F2F4]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+      <section className="border-b border-[#0F3842]/10 bg-[#EFF3F4]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-16 lg:py-20">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#E87932] mb-3">
-              About Us
+            <p className="text-xs font-semibold tracking-[0.03em] text-[#94660E] mb-2.5">
+              About RABEE
             </p>
-            <h1 className="text-[clamp(1.85rem,3.6vw,3rem)] font-bold tracking-tight text-[#142B45] leading-[1.12] text-balance">
-              Dependable logistics built on clarity and accountability.
+            <h1 className="text-[clamp(1.85rem,5vw,3rem)] font-bold tracking-tight text-[#0F3842] leading-[1.1] text-balance">
+              Built to end late deliveries and impersonal drop-offs.
             </h1>
-            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-[#252B33]/80 leading-relaxed max-w-[60ch]">
-              RABEE is a Mauritian delivery and logistics company focused on connecting
-              businesses, partners, and recipients through structured operations and
-              professional service.
+            <p className="mt-3.5 sm:mt-5 text-[15px] sm:text-lg text-[#10191C]/80 leading-relaxed max-w-[60ch]">
+              RABEE is a Mauritian express courier and logistics partner dedicated to quick
+              dispatch, zero unscheduled delays, attentive service, and true doorstep delivery
+              that arrives on time.
             </p>
           </div>
         </div>
       </section>
 
       {/* Company Introduction */}
-      <section className="py-12 sm:py-18 lg:py-20 bg-[#FAFAF8]">
+      <section className="py-9 sm:py-16 lg:py-20 bg-[#FCFCFA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <SectionHeader
                 kicker="Who We Are"
-                title="A practical, customer-focused logistics partner."
+                title="A courier built around keeping promises at your door."
               />
-              <div className="mt-4 sm:mt-5 space-y-4 text-base text-[#252B33]/80 leading-relaxed max-w-[62ch]">
+              <div className="mt-4 sm:mt-5 space-y-4 text-base text-[#10191C]/80 leading-relaxed max-w-[62ch]">
                 <p>
-                  Modern businesses and recipients expect more than movement from point A to
-                  point B—they expect predictability, careful handling, and transparent
-                  communication throughout the delivery cycle.
+                  Waiting days for a local parcel—or having a driver drop it at an outer gate
+                  without warning—frustrates customers and hurts businesses. We built RABEE to
+                  do the opposite: move fast, communicate clearly, and deliver straight to the
+                  recipient’s door.
                 </p>
                 <p>
-                  RABEE is structured to meet these expectations through disciplined dispatch
-                  workflows, trained field personnel, and purpose-built verification tools.
-                  As our operations grow, our digital platform is designed to scale alongside
-                  the needs of our commercial clients and logistics teams.
+                  Every run follows tight departure cutoffs, careful load organization, and
+                  instant barcode payment verification at delivery so parcels clear quickly and
+                  courteously without last-minute friction.
                 </p>
               </div>
             </div>
             <div className="lg:col-span-6">
-              <div className="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[300px] rounded-lg overflow-hidden border border-[#142B45]/10 bg-[#F0F2F4]">
+              <div className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px] rounded-xl overflow-hidden border border-[#0F3842]/12 bg-[#EFF3F4]">
                 <SafeImage
                   src={SITE_IMAGES.operationsTeam}
-                  alt="RABEE operations and dispatch planning team reviewing logistics routes"
+                  alt="RABEE operations coordinators planning punctual door-to-door delivery routes"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -70,34 +70,34 @@ export default function About() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-16 sm:py-20 bg-[#F0F2F4] border-y border-[#142B45]/10">
+      <section className="py-10 sm:py-20 bg-[#EFF3F4] border-y border-[#0F3842]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-[#FAFAF8] border border-[#142B45]/10 rounded-lg p-8">
-              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#E87932] mb-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
+            <div className="bg-[#FCFCFA] border border-[#0F3842]/12 rounded-xl p-5 sm:p-8">
+              <p className="text-xs font-semibold tracking-[0.03em] text-[#94660E] mb-2">
                 Our Mission
               </p>
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#142B45] leading-snug mb-4">
-                Deliver every consignment with consistency, care, and clear accountability.
+              <h2 className="text-xl sm:text-2xl font-bold text-[#0F3842] leading-snug mb-3 sm:mb-4">
+                Ensure every parcel reaches your door quickly, safely, and on time.
               </h2>
-              <p className="text-sm sm:text-base text-[#252B33]/80 leading-relaxed">
-                To provide Mauritian businesses and individuals with dependable parcel and
-                logistics services supported by organized operations, attentive personnel, and
-                accurate handover verification.
+              <p className="text-sm sm:text-base text-[#10191C]/80 leading-relaxed">
+                To eliminate avoidable delays across Mauritius by pairing rapid dispatch
+                staging with respectful, uniformed couriers who complete every handover directly
+                at the recipient’s doorstep.
               </p>
             </div>
 
-            <div className="bg-[#FAFAF8] border border-[#142B45]/10 rounded-lg p-8">
-              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#E87932] mb-3">
-                Our Vision
+            <div className="bg-[#FCFCFA] border border-[#0F3842]/12 rounded-xl p-5 sm:p-8">
+              <p className="text-xs font-semibold tracking-[0.03em] text-[#94660E] mb-2">
+                Our Standard
               </p>
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#142B45] leading-snug mb-4">
-                Set a trusted standard for modern delivery operations in Mauritius.
+              <h2 className="text-xl sm:text-2xl font-bold text-[#0F3842] leading-snug mb-3 sm:mb-4">
+                Deliver speed paired with genuine service quality.
               </h2>
-              <p className="text-sm sm:text-base text-[#252B33]/80 leading-relaxed">
-                To grow as a respected logistics partner known for operational discipline,
-                thoughtful adoption of digital field tools, and lasting relationships with the
-                clients and communities we serve.
+              <p className="text-sm sm:text-base text-[#10191C]/80 leading-relaxed">
+                To be the courier businesses and individuals trust without second thought—known
+                for punctual arrivals, careful handling, and courteous human support at every
+                step.
               </p>
             </div>
           </div>
@@ -105,25 +105,25 @@ export default function About() {
       </section>
 
       {/* Core Values */}
-      <section className="py-16 sm:py-20 bg-[#FAFAF8]">
+      <section className="py-10 sm:py-20 bg-[#FCFCFA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            kicker="Core Values"
-            title="Principles guiding daily operations."
-            className="mb-12"
+            kicker="Core Commitments"
+            title="Four rules that keep every run on schedule."
+            className="mb-8 sm:mb-12"
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
             {CORE_VALUES.map((val, index) => (
               <div
                 key={val.id}
-                className="pt-6 border-t border-[#142B45]/15"
+                className="pt-5 sm:pt-6 border-t border-[#0F3842]/15"
               >
-                <span className="text-xs font-mono font-medium text-[#E87932]">
+                <span className="text-xs font-mono font-semibold text-[#94660E] tabular-nums">
                   0{index + 1}.
                 </span>
-                <h3 className="mt-2 text-lg font-semibold text-[#142B45]">{val.title}</h3>
-                <p className="mt-2 text-sm sm:text-base text-[#252B33]/80 leading-relaxed max-w-[58ch]">
+                <h3 className="mt-1.5 sm:mt-2 text-lg font-bold text-[#0F3842]">{val.title}</h3>
+                <p className="mt-2 text-sm sm:text-base text-[#10191C]/80 leading-relaxed max-w-[58ch]">
                   {val.description}
                 </p>
               </div>
@@ -132,58 +132,64 @@ export default function About() {
         </div>
       </section>
 
-      {/* Approach to Delivery & Logistics */}
-      <section className="py-16 sm:py-20 bg-[#F0F2F4] border-t border-[#142B45]/10">
+      {/* Approach to Zero-Delay Door Delivery */}
+      <section className="py-10 sm:py-20 bg-[#EFF3F4] border-t border-[#0F3842]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
             <div className="lg:col-span-5">
               <SectionHeader
-                kicker="Operational Approach"
-                title="How we manage the delivery lifecycle."
-                description="Our workflows keep parcel movement structured from initial intake through final verification."
+                kicker="Zero-Delay Workflow"
+                title="From collection to your doorstep without wasted hours."
+                description="Every step in our dispatch sequence is designed to keep parcels moving toward timely arrival."
               />
-              <div className="mt-8">
+              <div className="mt-6 sm:mt-8">
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#142B45] hover:text-[#E87932] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#0F3842] hover:text-[#94660E] transition-colors"
                 >
-                  <span>Explore our services</span>
+                  <span>Explore delivery services</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-5">
-              <div className="bg-[#FAFAF8] border border-[#142B45]/10 rounded-lg p-6">
-                <p className="text-xs font-mono text-[#E87932] mb-1.5">01. Intake &amp; Staging</p>
-                <h3 className="text-base font-semibold text-[#142B45]">
-                  Orderly sorting and documentation
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+              <div className="bg-[#FCFCFA] border border-[#0F3842]/12 rounded-xl p-5 sm:p-6">
+                <p className="text-xs font-mono font-medium text-[#94660E] tabular-nums mb-1.5">
+                  01 · Prompt Collection &amp; Staging
+                </p>
+                <h3 className="text-base font-bold text-[#0F3842]">
+                  Sorted directly onto outbound runs
                 </h3>
-                <p className="mt-2 text-sm text-[#252B33]/80 leading-relaxed">
-                  Consignments are checked, labelled clearly, and staged by route priority so
-                  dispatch teams start every run with verified manifests.
+                <p className="mt-2 text-sm text-[#10191C]/80 leading-relaxed">
+                  Parcels are checked and assigned to route vehicles right away so consignments
+                  do not sit overnight waiting for batch clearance.
                 </p>
               </div>
 
-              <div className="bg-[#FAFAF8] border border-[#142B45]/10 rounded-lg p-6">
-                <p className="text-xs font-mono text-[#E87932] mb-1.5">02. Coordinated Transit</p>
-                <h3 className="text-base font-semibold text-[#142B45]">
-                  Secure vehicle loading and route discipline
+              <div className="bg-[#FCFCFA] border border-[#0F3842]/12 rounded-xl p-5 sm:p-6">
+                <p className="text-xs font-mono font-medium text-[#94660E] tabular-nums mb-1.5">
+                  02 · Punctual Route Dispatch
+                </p>
+                <h3 className="text-base font-bold text-[#0F3842]">
+                  Fixed departures and careful load protection
                 </h3>
-                <p className="mt-2 text-sm text-[#252B33]/80 leading-relaxed">
-                  Parcels are loaded systematically to safeguard packaging integrity and
-                  streamline access at each stop.
+                <p className="mt-2 text-sm text-[#10191C]/80 leading-relaxed">
+                  Vehicles depart on disciplined schedules with organized cargo staging,
+                  preventing transit delays and protecting fragile parcels.
                 </p>
               </div>
 
-              <div className="bg-[#FAFAF8] border border-[#142B45]/10 rounded-lg p-6">
-                <p className="text-xs font-mono text-[#E87932] mb-1.5">03. Verified Handover</p>
-                <h3 className="text-base font-semibold text-[#142B45]">
-                  Point-of-delivery payment confirmation
+              <div className="bg-[#FCFCFA] border border-[#0F3842]/12 rounded-xl p-5 sm:p-6">
+                <p className="text-xs font-mono font-medium text-[#94660E] tabular-nums mb-1.5">
+                  03 · Direct Door Handover
+                </p>
+                <h3 className="text-base font-bold text-[#0F3842]">
+                  Polite arrival and instant payment verification
                 </h3>
-                <p className="mt-2 text-sm text-[#252B33]/80 leading-relaxed">
-                  Drivers verify parcel payment status through the RABEE Driver Portal prior to
-                  handover, reducing disputes and supporting accurate record-keeping.
+                <p className="mt-2 text-sm text-[#10191C]/80 leading-relaxed">
+                  Couriers deliver straight to the recipient’s door and verify parcel payment
+                  readiness in seconds through the RABEE Driver Portal.
                 </p>
               </div>
             </div>

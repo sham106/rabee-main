@@ -20,15 +20,15 @@ export function SectionHeader({
   return (
     <div className={`max-w-2xl ${alignClasses} ${className}`}>
       {kicker && (
-        <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#E87932] mb-3">
+        <p className="text-xs font-semibold tracking-[0.03em] text-[#94660E] mb-2.5">
           {kicker}
         </p>
       )}
-      <h2 className="text-2xl sm:text-3xl lg:text-[2.125rem] font-semibold tracking-tight text-[#142B45] leading-[1.18] text-balance">
+      <h2 className="text-2xl sm:text-3xl lg:text-[2.125rem] font-bold tracking-tight text-[#0F3842] leading-[1.15] text-balance">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base text-[#252B33]/80 leading-relaxed max-w-[65ch]">
+        <p className="mt-4 text-base text-[#10191C]/80 leading-relaxed max-w-[65ch]">
           {description}
         </p>
       )}

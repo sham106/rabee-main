@@ -6,7 +6,7 @@ interface BrandMarkProps {
 }
 
 export function BrandMark({ variant = 'dark', className = '' }: BrandMarkProps) {
-  const textColor = variant === 'light' ? 'text-[#FAFAF8]' : 'text-[#142B45]';
+  const textColor = variant === 'light' ? 'text-[#FCFCFA]' : 'text-[#0F3842]';
 
   return (
     <span
@@ -31,7 +31,7 @@ export function BrandMark({ variant = 'dark', className = '' }: BrandMarkProps) 
         />
         <path
           d="M6 13.5L13.5 6M13.5 6H8.5M13.5 6V11"
-          stroke="#E87932"
+          stroke="#D99B26"
           strokeWidth="2"
           strokeLinecap="square"
         />

@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-rabee-navy: #142B45;
-  --color-rabee-navy-dark: #0E1F33;
-  --color-rabee-charcoal: #252B33;
-  --color-rabee-warm: #FAFAF8;
-  --color-rabee-grey: #F0F2F4;
-  --color-rabee-orange: #E87932;
-  --color-rabee-orange-hover: #D46722;
+  --color-rabee-petrol: #0F3842;
+  --color-rabee-petrol-dark: #0A272E;
+  --color-rabee-charcoal: #10191C;
+  --color-rabee-canvas: #FCFCFA;
+  --color-rabee-mist: #EFF3F4;
+  --color-rabee-gold: #D99B26;
+  --color-rabee-gold-hover: #C28618;
 }
 
 @layer base {
   html,
   body {
     overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-rabee-warm);
+    background-color: var(--color-rabee-canvas);
     color: var(--color-rabee-charcoal);
     scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    color: var(--color-rabee-navy);
+    color: var(--color-rabee-petrol);
   }
 
   @media (prefers-reduced-motion: reduce) {
