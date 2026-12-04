@@ -45,6 +45,7 @@ import operationsTeamImg from '../assets/images/about_operations_team_1795463483
 export const SITE_IMAGES = {
   heroFleet: heroFleetImg,
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
+  careersRiderPoster: '/assets/aistudio/image_bbcce0b1.png',
   expressCourier: expressCourierImg,
   businessFreight: businessFreightImg,
   lastMileDispatch: lastMileDispatchImg,
@@ -55,6 +56,7 @@ export const PUBLIC_NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Services', to: '/services' },
+  { label: 'Careers', to: '/careers' },
   { label: 'Contact', to: '/contact' },
 ] as const;
 
@@ -264,6 +266,55 @@ export const CORE_VALUES: ValueItem[] = [
     title: 'Clear Accountability',
     description:
       'From intake scanning to driver payment verification at delivery, every consignment follows a transparent chain of custody.',
+  },
+];
+
+export interface CareerOpening {
+  id: string;
+  index: string;
+  title: string;
+  headline: string;
+  department: string;
+  employmentType: string;
+  location: string;
+  whatsappDisplay: string;
+  whatsappHref: string;
+  summary: string;
+  responsibilities: string[];
+  requirements: string[];
+  posterImage?: string;
+  posterAlt?: string;
+}
+
+export const CAREER_OPENINGS: CareerOpening[] = [
+  {
+    id: 'delivery-rider',
+    index: '01',
+    title: 'Delivery Rider',
+    headline: 'Riders for Delivery Across Mauritius',
+    department: 'Field Operations',
+    employmentType: 'Full-Time',
+    location: 'Island-Wide, Mauritius',
+    whatsappDisplay: '5253 2191',
+    whatsappHref:
+      'https://wa.me/23052532191?text=Hello%20RABEE%2C%20I%20would%20like%20to%20apply%20for%20the%20Delivery%20Rider%20position.',
+    summary:
+      "Join Mauritius's leading delivery company—pioneer in door-to-door parcel delivery across the island. We are hiring dependable delivery riders ready to collect parcels quickly and complete courteous doorstep handovers on schedule.",
+    responsibilities: [
+      'Collect and deliver parcels accurately directly to customer doors across assigned Mauritius routes',
+      'Maintain punctual dispatch times and protect parcel condition throughout transit',
+      'Verify parcel payment readiness on arrival using the mobile RABEE Driver Portal',
+      'Communicate politely and clearly with recipients and RABEE dispatch coordinators',
+    ],
+    requirements: [
+      'Valid Mauritian motorcycle or light-vehicle driving licence with a clean safety record',
+      'Good knowledge of regional roads, towns, and residential areas across Mauritius',
+      'Android or iOS smartphone for route coordination and barcode payment scanning',
+      'Punctual, trustworthy, and courteous attitude at every doorstep interaction',
+    ],
+    posterImage: SITE_IMAGES.careersRiderPoster,
+    posterAlt:
+      'RABEE LTD recruitment poster: Riders for Delivery Across Mauritius, WhatsApp 52532191',
   },
 ];
 

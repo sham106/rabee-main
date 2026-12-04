@@ -7,6 +7,7 @@ import { DriverLayout } from './layouts/DriverLayout';
 import Home from './pages/public/Home';
 import About from './pages/public/About';
 import Services from './pages/public/Services';
+import Careers from './pages/public/Careers';
 import Contact from './pages/public/Contact';
 import DriverLogin from './pages/driver/Login';
 import TrackPay from './pages/driver/TrackPay';
@@ -42,6 +43,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/careers" element={<Careers />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Route>

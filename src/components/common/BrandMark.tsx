@@ -13,11 +13,11 @@ export function BrandMark({ variant = 'dark', className = '' }: BrandMarkProps) 
       className={`inline-flex items-center select-none whitespace-nowrap shrink-0 ${className}`}
     >
       <img
-        src="/assets/aistudio/rabee_logo_transparent.png"
+        src="/assets/aistudio/rabee_logo_v2_transparent.png"
         alt="Rabee LTD"
         referrerPolicy="no-referrer"
         className={`${
-          isLightVariant ? 'h-5 sm:h-6 brightness-0 invert' : 'h-6 sm:h-7'
+          isLightVariant ? 'h-6 sm:h-7 brightness-0 invert' : 'h-7 sm:h-8'
         } w-auto object-contain`}
       />
     </span>
