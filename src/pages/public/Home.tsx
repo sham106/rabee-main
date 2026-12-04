@@ -33,7 +33,6 @@ export default function Home() {
   const prefersReducedMotion = useReducedMotion();
   const [activeHub, setActiveHub] = useState<MauritiusHub>(MAURITIUS_HUBS[0]);
   const [cardMode, setCardMode] = useState<'send' | 'track'>('send');
-  const [trackingRef, setTrackingRef] = useState('');
 
   const [activeStageId, setActiveStageId] = useState<string>(DISPATCH_STAGES[0].id);
   const activeStage =
@@ -188,39 +187,23 @@ export default function Home() {
                     role="tabpanel"
                     id="hero-panel-track"
                     aria-labelledby="hero-tab-track"
-                    className="mt-4 space-y-4"
+                    className="mt-4 min-h-[200px] flex flex-col items-center justify-center text-center px-2 py-6"
                   >
-                    <div>
-                      <label
-                        htmlFor="hero-ref"
-                        className="block text-xs font-semibold text-[#181B1E]/70 mb-1.5"
-                      >
-                        Parcel reference
-                      </label>
-                      <input
-                        id="hero-ref"
-                        type="text"
-                        value={trackingRef}
-                        onChange={(e) => setTrackingRef(e.target.value)}
-                        autoComplete="off"
-                        autoCapitalize="characters"
-                        placeholder="e.g. RB-123456"
-                        className="w-full min-h-[48px] rounded-lg border border-[#111315]/20 bg-white px-3.5 text-base text-[#111315] placeholder:text-[#181B1E]/40 focus:outline-2 focus:outline-offset-2 focus:outline-[#E30613]"
-                      />
-                      <p className="mt-2 text-[13px] text-[#181B1E]/75 leading-snug">
-                        Share your reference and a RABEE coordinator will confirm where your parcel is.
-                      </p>
-                    </div>
-                    <Link
-                      to={`/contact?subject=${encodeURIComponent(
-                        trackingRef.trim()
-                          ? `Parcel Status Request – ${trackingRef.trim()}`
-                          : 'Parcel Status Request'
-                      )}`}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[50px] text-sm font-semibold text-white bg-[#111315] hover:bg-[#090A0B] rounded-xl transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
+                    <span
+                      className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FFF1F2] text-[#E30613]"
+                      aria-hidden="true"
                     >
-                      <span>Request status update</span>
-                      <ArrowRight className="w-4 h-4 shrink-0 text-[#FF4D55]" aria-hidden="true" />
+                      <PackageSearch className="w-5 h-5" />
+                    </span>
+                    <p className="mt-3 text-lg font-bold text-[#111315]">Parcel tracking is coming soon</p>
+                    <p className="mt-1 text-[13px] text-[#181B1E]/75 leading-snug max-w-[34ch]">
+                      Live tracking is on its way. Until then, the RABEE team can confirm where your parcel is.
+                    </p>
+                    <Link
+                      to="/contact?subject=Parcel+Status+Request"
+                      className="mt-3 inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-[#C10510] hover:text-[#9A040C] underline underline-offset-4 decoration-[#E30613]/40 hover:decoration-[#E30613] transition-colors"
+                    >
+                      Contact the team
                     </Link>
                   </div>
                 )}
