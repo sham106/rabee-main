@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, ShieldCheck, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { BrandMark } from '../common/BrandMark';
 import { PUBLIC_NAV_LINKS } from '../../data/siteContent';
 
@@ -44,15 +44,8 @@ export function PublicNavbar() {
           ))}
         </nav>
 
-        {/* Zone 3: Primary action + quiet staff link */}
-        <div className="hidden md:flex items-center gap-4 shrink-0">
-          <Link
-            to="/driver/login"
-            className="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-[#181B1E]/65 hover:text-[#111315] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613] rounded-sm"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Driver Portal</span>
-          </Link>
+        {/* Zone 3: Primary action */}
+        <div className="hidden md:flex items-center shrink-0">
           <Link
             to="/contact?subject=Delivery+Request"
             className="inline-flex items-center px-4 py-2.5 min-h-[42px] text-sm font-semibold text-[#FFFFFF] bg-[#E30613] hover:bg-[#C10510] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315]"
@@ -114,14 +107,6 @@ export function PublicNavbar() {
               className="w-full inline-flex items-center justify-center px-4 py-3 min-h-[48px] text-sm font-semibold text-[#FFFFFF] bg-[#E30613] hover:bg-[#C10510] rounded-lg transition-colors"
             >
               <span>Schedule a Delivery</span>
-            </Link>
-            <Link
-              to="/driver/login"
-              onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] text-sm font-semibold text-[#111315] border border-[#111315]/20 hover:bg-[#F4F4F6] rounded-lg transition-colors"
-            >
-              <ShieldCheck className="w-4 h-4 text-[#E30613]" aria-hidden="true" />
-              <span>Driver Portal</span>
             </Link>
           </div>
         </div>
