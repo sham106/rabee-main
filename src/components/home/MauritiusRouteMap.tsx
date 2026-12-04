@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { MapPin } from 'lucide-react';
 
@@ -101,6 +101,26 @@ export const MAURITIUS_HUBS: MauritiusHub[] = [
 const MAURITIUS_ISLAND_PATH =
   'M 184 36 C 194 37 202 42 204 47 C 216 58 231 82 238 104 C 245 123 255 136 257 150 C 261 164 265 174 264 183 C 262 191 258 195 255 199 C 248 214 238 232 226 248 C 221 256 221 262 224 266 C 228 272 232 278 231 283 C 227 293 218 299 209 305 C 188 317 164 326 142 326 C 122 326 105 320 91 316 C 84 314 81 312 78 310 C 68 303 55 296 49 288 C 46 283 56 277 65 268 C 72 260 73 251 74 242 C 76 233 78 228 78 221 C 78 211 73 202 74 194 C 76 181 83 169 91 158 C 103 145 120 137 133 131 C 138 128 134 120 136 112 C 139 98 141 87 145 77 C 151 64 161 56 169 51 C 174 47 173 43 176 40 C 179 37 181 36 184 36 Z';
 
+interface Landmark {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  labelX: number;
+  labelY: number;
+  anchor: 'start' | 'end';
+}
+
+// Natural features that make the island recognisable at a glance.
+const LANDMARKS: Landmark[] = [
+  { id: 'pieter-both', name: 'Pieter Both', x: 168, y: 104, labelX: 177, labelY: 107, anchor: 'start' },
+  { id: 'moka', name: 'Moka Range', x: 156, y: 150, labelX: 165, labelY: 153, anchor: 'start' },
+  { id: 'mamelles', name: 'Trois Mamelles', x: 104, y: 212, labelX: 113, labelY: 215, anchor: 'start' },
+  { id: 'le-morne', name: 'Le Morne', x: 66, y: 284, labelX: 56, labelY: 296, anchor: 'end' },
+];
+
+const AUTOPLAY_MS = 4200;
+
 interface MauritiusRouteMapProps {
   activeHubId?: string;
   onSelectHub?: (hub: MauritiusHub) => void;
@@ -109,106 +129,127 @@ interface MauritiusRouteMapProps {
 export function MauritiusRouteMap({ activeHubId, onSelectHub }: MauritiusRouteMapProps) {
   const prefersReducedMotion = useReducedMotion();
   const [internalHubId, setInternalHubId] = useState<string>('port-louis');
-  const [isUserPaused, setIsUserPaused] = useState(false);
+  // Autoplay stops for good after the first real interaction (tap, click or keyboard).
+  const [autoplay, setAutoplay] = useState(true);
+  const [isHovering, setIsHovering] = useState(false);
+  const [isInView, setIsInView] = useState(true);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   const currentId = activeHubId ?? internalHubId;
-  const activeHub =
-    MAURITIUS_HUBS.find((hub) => hub.id === currentId) || MAURITIUS_HUBS[0];
+  const currentIdRef = useRef(currentId);
+  currentIdRef.current = currentId;
+  const activeHub = MAURITIUS_HUBS.find((hub) => hub.id === currentId) || MAURITIUS_HUBS[0];
 
   useEffect(() => {
-    if (prefersReducedMotion || isUserPaused) return;
-    const timer = window.setInterval(() => {
-      setInternalHubId((prev) => {
-        const idx = MAURITIUS_HUBS.findIndex((h) => h.id === prev);
-        const next = MAURITIUS_HUBS[(idx + 1) % MAURITIUS_HUBS.length];
-        onSelectHub?.(next);
-        return next.id;
-      });
-    }, 3800);
+    const node = wrapperRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {
+      threshold: 0.25,
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
+  useEffect(() => {
+    if (prefersReducedMotion || !autoplay || isHovering || !isInView) return;
+    const timer = window.setInterval(() => {
+      const idx = MAURITIUS_HUBS.findIndex((h) => h.id === currentIdRef.current);
+      const next = MAURITIUS_HUBS[(idx + 1) % MAURITIUS_HUBS.length];
+      setInternalHubId(next.id);
+      onSelectHub?.(next);
+    }, AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, isUserPaused, onSelectHub]);
+  }, [prefersReducedMotion, autoplay, isHovering, isInView, onSelectHub]);
 
   const handleSelect = (hub: MauritiusHub) => {
-    setIsUserPaused(true);
+    setAutoplay(false);
     setInternalHubId(hub.id);
     onSelectHub?.(hub);
   };
 
   return (
-    <div className="flex flex-col justify-between h-full">
-      {/* Map Canvas */}
+    <div ref={wrapperRef} className="flex flex-col gap-3">
+      {/* Map canvas */}
       <div
-        className="relative flex-1 flex items-center justify-center min-h-[245px] sm:min-h-[275px]"
-        onMouseEnter={() => setIsUserPaused(true)}
-        onMouseLeave={() => setIsUserPaused(false)}
+        className="relative flex items-center justify-center"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setIsHovering(true)}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && setIsHovering(false)}
       >
+        {/* Warm glow behind the island */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[8%] rounded-full bg-[#FF8A6B]/25 blur-3xl"
+        />
+
         <svg
           viewBox="0 0 320 345"
-          role="img"
-          aria-label="Interactive delivery route map of Mauritius showing RABEE courier corridors"
-          className="w-full max-w-[280px] sm:max-w-[310px] h-auto select-none overflow-visible"
+          role="group"
+          aria-label="Delivery route map of Mauritius showing RABEE courier corridors and landmarks"
+          className="relative w-full max-w-[340px] sm:max-w-[400px] md:max-w-[440px] lg:max-w-[480px] xl:max-w-[520px] h-auto select-none overflow-visible"
         >
-          {/* Subtle Cartographic Grid Hairlines */}
-          <g stroke="#111315" strokeOpacity="0.06" strokeWidth="1" strokeDasharray="3 4">
-            <line x1="20" y1="88" x2="300" y2="88" />
-            <line x1="20" y1="176" x2="300" y2="176" />
-            <line x1="20" y1="264" x2="300" y2="264" />
-            <line x1="96" y1="15" x2="96" y2="335" />
-            <line x1="204" y1="15" x2="204" y2="335" />
+          <defs>
+            <linearGradient id="rabee-island-fill" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0" stopColor="#FFF7EC" />
+              <stop offset="1" stopColor="#F3DEC4" />
+            </linearGradient>
+            <filter id="rabee-island-shadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="7" stdDeviation="7" floodColor="#2A0104" floodOpacity="0.42" />
+            </filter>
+            <clipPath id="rabee-island-clip">
+              <path d={MAURITIUS_ISLAND_PATH} />
+            </clipPath>
+          </defs>
+
+          {/* Sea ripples */}
+          <g fill="none" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 5">
+            <path
+              d={MAURITIUS_ISLAND_PATH}
+              transform="translate(160 180) scale(1.14) translate(-160 -180)"
+              strokeOpacity="0.16"
+            />
+            <path
+              d={MAURITIUS_ISLAND_PATH}
+              transform="translate(160 180) scale(1.07) translate(-160 -180)"
+              strokeOpacity="0.32"
+            />
           </g>
 
-          {/* Outer Lagoon Contour Ring */}
+          {/* Island body */}
           <path
             d={MAURITIUS_ISLAND_PATH}
-            transform="translate(160 180) scale(1.065) translate(-160 -180)"
-            fill="none"
-            stroke="#E30613"
-            strokeOpacity="0.16"
-            strokeWidth="1"
-            strokeDasharray="4 4"
-          />
-
-          {/* Mauritius Main Island Silhouette */}
-          <path
-            d={MAURITIUS_ISLAND_PATH}
-            fill="#F4F4F6"
-            stroke="#111315"
-            strokeOpacity="0.3"
-            strokeWidth="1.75"
+            fill="url(#rabee-island-fill)"
+            stroke="#FFFFFF"
+            strokeWidth="2"
             strokeLinejoin="round"
+            filter="url(#rabee-island-shadow)"
           />
 
-          {/* Offshore Islets (Coin de Mire & Ile aux Cerfs) */}
-          <ellipse
-            cx="187"
-            cy="14"
-            rx="4.5"
-            ry="2.8"
-            fill="#E7E7EC"
-            stroke="#111315"
-            strokeOpacity="0.25"
-            strokeWidth="1"
-          />
-          <ellipse
-            cx="272"
-            cy="191"
-            rx="4"
-            ry="2.5"
-            fill="#E7E7EC"
-            stroke="#111315"
-            strokeOpacity="0.25"
-            strokeWidth="1"
-          />
+          {/* Relief: highlands drawn as soft tonal shapes clipped to the coastline */}
+          <g clipPath="url(#rabee-island-clip)" fill="#B98558" fillOpacity="0.2">
+            <path d="M 120 150 C 128 128 150 116 174 122 C 188 127 190 142 178 153 C 160 166 132 170 120 150 Z" />
+            <path d="M 150 82 C 158 74 172 74 178 84 C 182 94 176 108 164 112 C 152 112 144 94 150 82 Z" />
+            <path d="M 92 238 C 98 214 132 208 152 222 C 172 234 170 262 146 274 C 122 286 88 264 92 238 Z" />
+            <ellipse cx="152" cy="198" rx="40" ry="30" />
+            <path d="M 52 286 C 56 272 72 266 80 274 C 84 284 74 300 60 300 C 54 298 50 292 52 286 Z" />
+          </g>
+          <g clipPath="url(#rabee-island-clip)" fill="none" stroke="#9A6A42" strokeOpacity="0.22" strokeWidth="1">
+            <path d="M 126 160 C 140 146 158 142 172 148" />
+            <path d="M 106 240 C 124 226 146 228 160 244" />
+            <path d="M 122 198 C 136 186 160 186 176 200" />
+          </g>
 
-          {/* Base Highway Corridor Tracks */}
-          <g fill="none" stroke="#111315" strokeOpacity="0.14" strokeWidth="1.5" strokeLinecap="round">
+          {/* Offshore islets (Coin de Mire & Île aux Cerfs) */}
+          <ellipse cx="187" cy="14" rx="4.5" ry="2.8" fill="#FFF1E0" stroke="#FFFFFF" strokeOpacity="0.8" />
+          <ellipse cx="272" cy="191" rx="4" ry="2.5" fill="#FFF1E0" stroke="#FFFFFF" strokeOpacity="0.8" />
+
+          {/* Base corridor tracks */}
+          <g fill="none" stroke="#7A040A" strokeOpacity="0.3" strokeWidth="1.5" strokeLinecap="round">
             {MAURITIUS_HUBS.map((hub) => (
               <path key={`base-${hub.id}`} d={hub.routePath} />
             ))}
           </g>
 
-          {/* Animated Crimson Courier Route Flow Lines */}
+          {/* Animated courier flow lines */}
           {MAURITIUS_HUBS.map((hub, idx) => {
             const isSelected = hub.id === activeHub.id;
             return (
@@ -217,16 +258,12 @@ export function MauritiusRouteMap({ activeHubId, onSelectHub }: MauritiusRouteMa
                 d={hub.routePath}
                 fill="none"
                 stroke="#E30613"
-                strokeWidth={isSelected ? 2.75 : 1.5}
-                strokeOpacity={isSelected ? 0.95 : 0.42}
+                strokeWidth={isSelected ? 3 : 1.5}
+                strokeOpacity={isSelected ? 1 : 0.5}
                 strokeLinecap="round"
                 strokeDasharray="6 8"
                 initial={false}
-                animate={
-                  prefersReducedMotion
-                    ? undefined
-                    : { strokeDashoffset: [28, 0] }
-                }
+                animate={prefersReducedMotion ? undefined : { strokeDashoffset: [28, 0] }}
                 transition={{
                   duration: isSelected ? 1.25 : 2.2 + idx * 0.14,
                   repeat: Infinity,
@@ -236,7 +273,46 @@ export function MauritiusRouteMap({ activeHubId, onSelectHub }: MauritiusRouteMa
             );
           })}
 
-          {/* Expanding Radar Ring on Active Selected Hub (Compositor Scale + Opacity) */}
+          {/* Van marker travelling the active corridor */}
+          {!prefersReducedMotion && (
+            <g key={`van-${activeHub.id}`} aria-hidden="true">
+              <rect x="-7" y="-4.5" width="14" height="9" rx="2.5" fill="#E30613" stroke="#FFFFFF" strokeWidth="1.5" />
+              <rect x="2.5" y="-3" width="3.5" height="4" rx="1" fill="#FFFFFF" fillOpacity="0.9" />
+              <animateMotion dur="3.4s" repeatCount="indefinite" path={activeHub.routePath} />
+            </g>
+          )}
+
+          {/* Landmarks */}
+          <g aria-hidden="true">
+            {LANDMARKS.map((lm) => (
+              <g key={lm.id}>
+                <path
+                  d={`M ${lm.x - 5.5} ${lm.y + 4} L ${lm.x} ${lm.y - 6} L ${lm.x + 5.5} ${lm.y + 4} Z`}
+                  fill="#7A040A"
+                  stroke="#FFF7EC"
+                  strokeWidth="1.2"
+                  strokeLinejoin="round"
+                />
+                <text
+                  x={lm.labelX}
+                  y={lm.labelY}
+                  textAnchor={lm.anchor}
+                  className="max-sm:hidden"
+                  fontSize="8.5"
+                  fontStyle="italic"
+                  fill="#5A0309"
+                  stroke="#FFF7EC"
+                  strokeWidth="2.6"
+                  strokeLinejoin="round"
+                  paintOrder="stroke"
+                >
+                  {lm.name}
+                </text>
+              </g>
+            ))}
+          </g>
+
+          {/* Expanding radar ring on the active hub */}
           {!prefersReducedMotion && (
             <motion.circle
               key={`ring-${activeHub.id}`}
@@ -247,13 +323,13 @@ export function MauritiusRouteMap({ activeHubId, onSelectHub }: MauritiusRouteMa
               stroke="#E30613"
               strokeWidth="1.5"
               className="origin-center [transform-box:fill-box]"
-              initial={{ scale: 1, opacity: 0.78 }}
+              initial={{ scale: 1, opacity: 0.8 }}
               animate={{ scale: 2.9, opacity: 0 }}
               transition={{ duration: 1.85, repeat: Infinity, ease: 'easeOut' }}
             />
           )}
 
-          {/* Interactive Hub Nodes */}
+          {/* Interactive hub nodes */}
           {MAURITIUS_HUBS.map((hub) => {
             const isSelected = hub.id === activeHub.id;
             return (
@@ -272,24 +348,36 @@ export function MauritiusRouteMap({ activeHubId, onSelectHub }: MauritiusRouteMa
                 }}
                 className="cursor-pointer focus:outline-none group"
               >
-                <circle cx={hub.x} cy={hub.y} r="19" fill="transparent" />
-
+                {/* Generous invisible touch target */}
+                <circle cx={hub.x} cy={hub.y} r="20" fill="transparent" />
+                {/* Keyboard focus ring */}
                 <circle
                   cx={hub.x}
                   cy={hub.y}
-                  r={isSelected ? 8.5 : 5.5}
-                  fill={isSelected ? '#E30613' : '#FFFFFF'}
-                  fillOpacity={isSelected ? 0.18 : 0.96}
-                  stroke={isSelected ? '#E30613' : '#111315'}
-                  strokeOpacity={isSelected ? 0.65 : 0.35}
-                  strokeWidth="1.25"
+                  r="14"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="2"
+                  className="opacity-0 group-focus-visible:opacity-100"
                 />
 
                 <circle
                   cx={hub.x}
                   cy={hub.y}
-                  r={isSelected ? 4.5 : 3.2}
-                  fill={isSelected ? '#E30613' : '#111315'}
+                  r={isSelected ? 9 : 6}
+                  fill={isSelected ? '#E30613' : '#FFFFFF'}
+                  fillOpacity={isSelected ? 0.22 : 1}
+                  stroke={isSelected ? '#E30613' : '#7A040A'}
+                  strokeOpacity={isSelected ? 0.8 : 0.55}
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx={hub.x}
+                  cy={hub.y}
+                  r={isSelected ? 4.8 : 3.2}
+                  fill={isSelected ? '#E30613' : '#7A040A'}
+                  stroke="#FFFFFF"
+                  strokeWidth={isSelected ? 1.5 : 0}
                   className="transition-colors duration-150 group-hover:fill-[#E30613]"
                 />
 
@@ -297,11 +385,14 @@ export function MauritiusRouteMap({ activeHubId, onSelectHub }: MauritiusRouteMa
                   x={hub.labelX}
                   y={hub.labelY}
                   textAnchor={hub.anchor}
-                  className={`font-sans text-[11px] transition-colors duration-150 ${
-                    isSelected
-                      ? 'fill-[#111315] font-bold'
-                      : 'fill-[#181B1E]/75 font-medium group-hover:fill-[#111315]'
-                  }`}
+                  fontSize={isSelected ? 11.5 : 10.5}
+                  fontWeight={isSelected ? 700 : 600}
+                  fill="#FFFFFF"
+                  stroke="#3A0408"
+                  strokeWidth="3.4"
+                  strokeLinejoin="round"
+                  paintOrder="stroke"
+                  className="font-sans"
                 >
                   {hub.name}
                 </text>
@@ -311,30 +402,55 @@ export function MauritiusRouteMap({ activeHubId, onSelectHub }: MauritiusRouteMa
         </svg>
       </div>
 
-      {/* Sleek Carbon Black Corridor Readout Card */}
+      {/* Phone-friendly corridor picker: big touch targets, scrolls sideways */}
+      <div
+        role="group"
+        aria-label="Choose a delivery corridor"
+        className="md:hidden -mx-4 px-4 flex gap-2 overflow-x-auto pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {MAURITIUS_HUBS.map((hub) => {
+          const isSelected = hub.id === activeHub.id;
+          return (
+            <button
+              key={`chip-${hub.id}`}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => handleSelect(hub)}
+              className={`snap-start shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                isSelected
+                  ? 'bg-white text-[#111315] border-white'
+                  : 'bg-white/10 text-white border-white/30 hover:bg-white/20'
+              }`}
+            >
+              {hub.name}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Corridor readout */}
       <motion.div
         key={activeHub.id}
         initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="mt-3 bg-[#111315] text-[#FFFFFF] rounded-xl px-4 py-3 border border-[#111315]"
+        aria-live="polite"
+        className="bg-[#111315]/85 backdrop-blur-md text-white rounded-xl px-4 py-3 border border-white/15"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FFFFFF]">
-            <MapPin className="w-3.5 h-3.5 text-[#FF4D55] shrink-0" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white">
+            <MapPin className="w-4 h-4 text-[#FF4D55] shrink-0" aria-hidden="true" />
             <span>{activeHub.name}</span>
-            <span className="text-[#FFFFFF]/40 font-normal" aria-hidden="true">
+            <span className="text-white/40 font-normal" aria-hidden="true">
               ·
             </span>
-            <span className="font-normal text-[#FFFFFF]/75">{activeHub.region}</span>
+            <span className="font-normal text-white/80">{activeHub.region}</span>
           </span>
-          <span className="text-[11px] font-mono font-semibold text-[#FF4D55] whitespace-nowrap">
+          <span className="text-xs font-mono font-semibold text-[#FF8A91] whitespace-nowrap">
             {activeHub.dispatchWindow}
           </span>
         </div>
-        <p className="mt-1.5 text-xs text-[#FFFFFF]/82 leading-relaxed">
-          {activeHub.promise}
-        </p>
+        <p className="mt-1.5 text-[13px] text-white/85 leading-relaxed">{activeHub.promise}</p>
       </motion.div>
     </div>
   );

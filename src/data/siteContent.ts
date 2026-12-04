@@ -34,13 +34,21 @@ export interface DispatchStage {
   doorstepDetail: string;
 }
 
+// Imported as modules so Vite bundles and hashes them. Raw '/src/...' URL strings only
+// resolve in the dev server and 404 in a production build.
+import heroFleetImg from '../assets/images/hero_logistics_fleet_1795463482475.jpg';
+import expressCourierImg from '../assets/images/service_express_courier_1795463481828.jpg';
+import businessFreightImg from '../assets/images/service_business_freight_1795463483458.jpg';
+import lastMileDispatchImg from '../assets/images/service_last_mile_dispatch_1795463482603.jpg';
+import operationsTeamImg from '../assets/images/about_operations_team_1795463483580.jpg';
+
 export const SITE_IMAGES = {
-  heroFleet: '/src/assets/images/hero_logistics_fleet_1795463482475.jpg',
+  heroFleet: heroFleetImg,
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
-  expressCourier: '/src/assets/images/service_express_courier_1795463481828.jpg',
-  businessFreight: '/src/assets/images/service_business_freight_1795463483458.jpg',
-  lastMileDispatch: '/src/assets/images/service_last_mile_dispatch_1795463482603.jpg',
-  operationsTeam: '/src/assets/images/about_operations_team_1795463483580.jpg',
+  expressCourier: expressCourierImg,
+  businessFreight: businessFreightImg,
+  lastMileDispatch: lastMileDispatchImg,
+  operationsTeam: operationsTeamImg,
 } as const;
 
 export const PUBLIC_NAV_LINKS = [
