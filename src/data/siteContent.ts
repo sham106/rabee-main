@@ -45,6 +45,9 @@ import operationsTeamImg from '../assets/images/about_operations_team_1795463483
 export const SITE_IMAGES = {
   heroFleet: heroFleetImg,
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
+  // Landscape photo of an island feature (e.g. Le Morne). Drop the file at this path; if it is
+  // missing the hero falls back to the illustrated hills.
+  heroIsland: '/assets/aistudio/hero_island.jpg',
   careersRiderPoster: '/assets/aistudio/image_bbcce0b1.png',
   expressCourier: expressCourierImg,
   businessFreight: businessFreightImg,
