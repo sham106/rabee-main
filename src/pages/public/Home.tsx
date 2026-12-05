@@ -57,7 +57,7 @@ export default function Home() {
               fetchPriority="high"
               decoding="async"
               onError={() => setHeroPhotoOk(false)}
-              className="pointer-events-none absolute inset-0 -z-10 w-full h-full object-cover object-[62%_38%]"
+              className="pointer-events-none absolute inset-0 -z-10 w-full h-full object-cover object-[62%_38%] saturate-[0.82]"
             />
             {/* Readability scrims: frosted white behind the text, fading to the next section */}
             <div

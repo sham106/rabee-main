@@ -45,9 +45,8 @@ import operationsTeamImg from '../assets/images/about_operations_team_1795463483
 export const SITE_IMAGES = {
   heroFleet: heroFleetImg,
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
-  // Landscape photo of an island feature (e.g. Le Morne). Drop the file at this path; if it is
-  // missing the hero falls back to the illustrated hills.
-  heroIsland: '/assets/aistudio/hero_island.jpg',
+  // Landscape photograph of a dramatic coastal island peak and shoreline
+  heroIsland: '/assets/aistudio/image_1aeceec3.png',
   // Web-optimised copy for display; the full-resolution PNG is offered as a download.
   careersRiderPoster: '/assets/aistudio/careers_rider_poster.webp',
   careersRiderPosterDownload: '/assets/aistudio/image_bbcce0b1.png',
@@ -351,15 +350,24 @@ export const CAREER_OPENINGS: CareerOpening[] = [
   },
 ];
 
-export const CONTACT_PLACEHOLDERS = {
-  officeLabel: 'Head Office (Placeholder)',
-  addressLines: [
-    '[Street Address Placeholder]',
-    '[Port Louis / Business District], Mauritius',
-  ],
-  phonePlaceholder: '+230 [000 0000] (Placeholder)',
-  emailPlaceholder: 'enquiries@rabee-logistics.example (Placeholder)',
-  hoursPlaceholder: 'Monday – Friday, 08:30 – 17:00 MUT (Placeholder)',
+export const CONTACT_DETAILS = {
+  officeLabel: 'Head Office',
+  addressLines: ['Phoenix, Highlands', 'Mauritius'],
+  phoneDisplay: '52532191',
+  telHref: 'tel:+23052532191',
+  whatsappHref: 'https://wa.me/23052532191',
+  email: 'enquiries@rabeeltd.com',
+  emailHref: 'mailto:enquiries@rabeeltd.com',
+  hoursDisplay: 'Monday – Friday, 08:30 – 17:00 MUT',
   notice:
-    'Official RABEE telephone numbers, street address, and direct email channels are being finalized and will be updated here prior to public launch.',
+    'Reach our dispatch coordinators directly by phone or email for pickups, business accounts, and parcel support across Mauritius.',
+} as const;
+
+export const CONTACT_PLACEHOLDERS = {
+  officeLabel: CONTACT_DETAILS.officeLabel,
+  addressLines: CONTACT_DETAILS.addressLines,
+  phonePlaceholder: CONTACT_DETAILS.phoneDisplay,
+  emailPlaceholder: CONTACT_DETAILS.email,
+  hoursPlaceholder: CONTACT_DETAILS.hoursDisplay,
+  notice: CONTACT_DETAILS.notice,
 } as const;
