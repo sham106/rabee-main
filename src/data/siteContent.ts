@@ -318,7 +318,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
     title: 'Delivery Rider',
     headline: 'Riders for Delivery Across Mauritius',
     department: 'Field Operations',
-    employmentType: 'FulL-TIME/PART-TIME',
+    employmentType: 'FulL-TIME / PART-TIME',
     location: 'Island-Wide, Mauritius',
     whatsappDisplay: '5253 2191',
     whatsappHref:
