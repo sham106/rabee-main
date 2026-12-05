@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { CheckCircle2, Clock, Mail, MapPin, Phone, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, AlertCircle } from 'lucide-react';
 import { CONTACT_DETAILS } from '../../data/siteContent';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { api, normalizeApiError } from '../../services/api';
@@ -25,8 +25,10 @@ export default function Contact() {
   const initialSubject = searchParams.get('subject') || '';
 
   const [submitState, setSubmitState] = useState<{
-    status: 'idle' | 'submitting' | 'success' | 'error';
+    status: 'idle' | 'submitting' | 'success' | 'direct' | 'error';
     message?: string;
+    mailtoHref?: string;
+    whatsappHref?: string;
   }>({ status: 'idle' });
 
   const {
@@ -52,30 +54,71 @@ export default function Contact() {
     }
   }, [initialSubject, setValue]);
 
+  const buildDirectLinks = (values: ContactFormValues) => {
+    const bodyLines = [
+      `Name: ${values.fullName}`,
+      values.company.trim() ? `Company: ${values.company.trim()}` : '',
+      `Email: ${values.email}`,
+      values.phone.trim() ? `Phone: ${values.phone.trim()}` : '',
+      '',
+      values.message,
+    ]
+      .filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''))
+      .join('\n');
+
+    const mailtoHref = `mailto:${CONTACT_DETAILS.email}?subject=${encodeURIComponent(
+      values.subject
+    )}&body=${encodeURIComponent(bodyLines)}`;
+    const whatsappHref = `${CONTACT_DETAILS.whatsappHref}?text=${encodeURIComponent(
+      `Hello RABEE,\nSubject: ${values.subject}\n${bodyLines}`
+    )}`;
+    return { mailtoHref, whatsappHref };
+  };
+
   const onSubmit = async (values: ContactFormValues) => {
     setSubmitState({ status: 'submitting' });
 
     try {
-      const response = await api.post<{ message?: string }>('/api/contact', values);
+      const response = await api.post<{ success?: boolean; message?: string }>('/api/contact', values);
+      if (response.data && typeof response.data === 'object' && response.data.success) {
+        setSubmitState({
+          status: 'success',
+          message:
+            response.data.message ||
+            'Thank you. Your enquiry has been received by the RABEE team.',
+        });
+        reset({
+          fullName: '',
+          company: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: '',
+        });
+        return;
+      }
+      // Static host returned HTML or unexpected payload: fall back to direct Email/WhatsApp
+      const links = buildDirectLinks(values);
       setSubmitState({
-        status: 'success',
-        message:
-          response.data?.message ||
-          'Thank you. Your enquiry has been received by the RABEE team.',
-      });
-      reset({
-        fullName: '',
-        company: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: '',
+        status: 'direct',
+        message: 'Choose how you would like to send your prepared enquiry directly to RABEE:',
+        ...links,
       });
     } catch (error) {
       const normalized = normalizeApiError(error);
+      if (normalized.status === 400) {
+        setSubmitState({
+          status: 'error',
+          message: normalized.message,
+        });
+        return;
+      }
+      // Backend endpoint not active on static hosting (e.g. 404 or network): pre-fill direct send options
+      const links = buildDirectLinks(values);
       setSubmitState({
-        status: 'error',
-        message: normalized.message,
+        status: 'direct',
+        message: 'Choose how you would like to send your prepared enquiry directly to RABEE:',
+        ...links,
       });
     }
   };
@@ -188,6 +231,37 @@ export default function Contact() {
                 >
                   <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="leading-relaxed">{submitState.message}</p>
+                </div>
+              )}
+
+              {submitState.status === 'direct' && (
+                <div
+                  role="status"
+                  className="mb-6 p-4 rounded-xl border border-[#111315]/15 bg-[#F4F4F6] text-[#111315] space-y-3 text-sm"
+                >
+                  <p className="font-semibold text-[#111315]">{submitState.message}</p>
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    {submitState.mailtoHref && (
+                      <a
+                        href={submitState.mailtoHref}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] font-semibold text-white bg-[#E30613] hover:bg-[#C10510] rounded-lg transition-colors"
+                      >
+                        <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Send via Email ({CONTACT_DETAILS.email})</span>
+                      </a>
+                    )}
+                    {submitState.whatsappHref && (
+                      <a
+                        href={submitState.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] font-semibold text-[#111315] bg-white border border-[#111315]/20 hover:border-[#111315]/45 rounded-lg transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4 text-[#E30613] shrink-0" aria-hidden="true" />
+                        <span>Send via WhatsApp</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               )}
 

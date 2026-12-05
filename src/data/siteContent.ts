@@ -318,7 +318,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
     title: 'Delivery Rider',
     headline: 'Riders for Delivery Across Mauritius',
     department: 'Field Operations',
-    employmentType: 'Full-Time',
+    employmentType: 'FulL-TIME/PART-TIME',
     location: 'Island-Wide, Mauritius',
     whatsappDisplay: '5253 2191',
     whatsappHref:
@@ -358,7 +358,7 @@ export const CONTACT_DETAILS = {
   whatsappHref: 'https://wa.me/23052532191',
   email: 'enquiries@rabeeltd.com',
   emailHref: 'mailto:enquiries@rabeeltd.com',
-  hoursDisplay: 'Monday – Friday, 08:30 – 17:00 MUT',
+  hoursDisplay: 'Monday – Saturday, 24 HOURS',
   notice:
     'Reach our dispatch coordinators directly by phone or email for pickups, business accounts, and parcel support across Mauritius.',
 } as const;

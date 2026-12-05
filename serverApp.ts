@@ -625,8 +625,21 @@ export function createApiApp(): Express {
     }
   );
 
-  // Public Contact Enquiry submission endpoint
-  app.post('/api/contact', contactRateLimit, (req, res) => {
+  function escapeHtml(value: string): string {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function stripHeaderBreaks(value: string): string {
+    return value.replace(/[\r\n]+/g, ' ').trim();
+  }
+
+  // Public Contact & Careers Enquiry submission endpoint
+  app.post('/api/contact', contactRateLimit, async (req, res) => {
     const body = req.body as Record<string, unknown> | undefined;
 
     const fullName = typeof body?.fullName === 'string' ? body.fullName.trim() : '';
@@ -668,6 +681,7 @@ export function createApiApp(): Express {
     }
 
     const referenceId = `ENQ-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const submittedAt = new Date().toISOString();
 
     try {
       appendContactEnquiry({
@@ -678,19 +692,121 @@ export function createApiApp(): Express {
         phone,
         subject,
         message,
-        submittedAt: new Date().toISOString(),
+        submittedAt,
       });
+    } catch {
+      // Non-fatal on ephemeral serverless filesystems when email forwarding is active
+    }
+
+    const resendApiKey = process.env.RESEND_API_KEY?.trim() || '';
+    const resendFrom =
+      process.env.RESEND_FROM_EMAIL?.trim() || 'RABEE LTD <enquiries@rabeeltd.com>';
+    const recipientEmail =
+      process.env.CONTACT_RECIPIENT_EMAIL?.trim() || 'enquiries@rabeeltd.com';
+
+    if (!resendApiKey) {
+      if (process.env.VERCEL) {
+        res.status(503).json({
+          success: false,
+          message:
+            'Email delivery service is not configured yet. Please send directly via Email or WhatsApp below.',
+        });
+        return;
+      }
 
       res.status(201).json({
         success: true,
         referenceId,
-        message: `Thank you. Your enquiry (${referenceId}) has been received by the RABEE team.`,
+        message: `Thank you. Your ${isCareerApplication ? 'application' : 'enquiry'} (${referenceId}) has been recorded.`,
+      });
+      return;
+    }
+
+    const categoryLabel = isCareerApplication ? 'Career Application' : 'Website Enquiry';
+    const emailSubject = stripHeaderBreaks(`[RABEE ${categoryLabel}] ${subject} (${referenceId})`);
+    const textBody = [
+      `Reference: ${referenceId}`,
+      `Type: ${categoryLabel}`,
+      `Name: ${fullName}`,
+      company ? `${isCareerApplication ? 'Region / Context' : 'Company'}: ${company}` : '',
+      email ? `Email: ${email}` : '',
+      phone ? `Phone: ${phone}` : '',
+      `Subject: ${subject}`,
+      `Submitted At: ${submittedAt}`,
+      '',
+      'Message:',
+      message,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const htmlBody = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #111315; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden;">
+        <div style="background: #E30613; color: #FFFFFF; padding: 16px 20px;">
+          <p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9;">RABEE LTD · ${escapeHtml(categoryLabel)}</p>
+          <h2 style="margin: 4px 0 0; font-size: 18px;">${escapeHtml(subject)}</h2>
+        </div>
+        <div style="padding: 20px; background: #FFFFFF;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <tr><td style="padding: 6px 0; color: #6b7280; width: 130px;">Reference</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(referenceId)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #6b7280;">Full Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(fullName)}</td></tr>
+            ${company ? `<tr><td style="padding: 6px 0; color: #6b7280;">${isCareerApplication ? 'Location' : 'Company'}</td><td style="padding: 6px 0;">${escapeHtml(company)}</td></tr>` : ''}
+            ${email ? `<tr><td style="padding: 6px 0; color: #6b7280;">Email</td><td style="padding: 6px 0;">${escapeHtml(email)}</td></tr>` : ''}
+            ${phone ? `<tr><td style="padding: 6px 0; color: #6b7280;">Phone</td><td style="padding: 6px 0;">${escapeHtml(phone)}</td></tr>` : ''}
+            <tr><td style="padding: 6px 0; color: #6b7280;">Submitted</td><td style="padding: 6px 0;">${escapeHtml(submittedAt)}</td></tr>
+          </table>
+          <div style="margin-top: 16px; padding: 14px; background: #F4F4F6; border-radius: 8px; white-space: pre-wrap; font-size: 14px; line-height: 1.5;">${escapeHtml(message)}</div>
+        </div>
+      </div>
+    `.trim();
+
+    const controller = new AbortController();
+    const timeoutHandle = setTimeout(() => controller.abort(), 8000);
+
+    try {
+      const resendPayload: Record<string, unknown> = {
+        from: resendFrom,
+        to: [recipientEmail],
+        subject: emailSubject,
+        text: textBody,
+        html: htmlBody,
+      };
+      if (email) {
+        resendPayload.reply_to = stripHeaderBreaks(email);
+      }
+
+      const resendResponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(resendPayload),
+        signal: controller.signal,
+      });
+
+      if (!resendResponse.ok) {
+        res.status(502).json({
+          success: false,
+          message:
+            'Unable to deliver your message by email right now. You can send directly below via Email or WhatsApp.',
+        });
+        return;
+      }
+
+      res.status(201).json({
+        success: true,
+        referenceId,
+        message: `Thank you. Your ${isCareerApplication ? 'application' : 'enquiry'} (${referenceId}) has been sent to the RABEE team.`,
       });
     } catch {
-      res.status(500).json({
+      res.status(502).json({
         success: false,
-        message: 'Unable to record your enquiry at this time. Please try again later.',
+        message:
+          'Email delivery timed out. Please try again or use the direct Email / WhatsApp buttons below.',
       });
+    } finally {
+      clearTimeout(timeoutHandle);
     }
   });
 

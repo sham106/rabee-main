@@ -40,14 +40,6 @@ export function PublicFooter() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  to="/driver/login"
-                  className="inline-block py-0.5 text-[#FFFFFF] underline decoration-[#FFFFFF]/45 underline-offset-4 hover:decoration-[#FFFFFF] font-semibold transition-colors"
-                >
-                  Driver Portal
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -109,8 +101,8 @@ export function PublicFooter() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-[#FFFFFF]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#FFFFFF]/75">
-          <p>&copy; {currentYear} RABEE. All rights reserved. Mauritius.</p>
-          <p>Express Door Delivery &amp; Driver Verification Platform</p>
+          <p>&copy; {currentYear} RABEE LTD. All rights reserved. Mauritius.</p>
+          <p>Express Door-to-Door Parcel Delivery</p>
         </div>
       </div>
     </footer>

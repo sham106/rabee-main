@@ -9,6 +9,7 @@ import {
   Clock,
   Download,
   Image as ImageIcon,
+  Mail,
   MapPinned,
   MessageCircle,
   Phone,
@@ -23,6 +24,7 @@ import {
   CAREERS_CONTACT,
   CAREER_HIGHLIGHTS,
   CAREER_OPENINGS,
+  CONTACT_DETAILS,
   CareerOpening,
   SITE_IMAGES,
 } from '../../data/siteContent';
@@ -85,8 +87,10 @@ export default function Careers() {
   const [shareNote, setShareNote] = useState('');
   const [showStickyBar, setShowStickyBar] = useState(false);
   const [submitState, setSubmitState] = useState<{
-    status: 'idle' | 'submitting' | 'success' | 'error';
+    status: 'idle' | 'submitting' | 'success' | 'direct' | 'error';
     message?: string;
+    mailtoHref?: string;
+    whatsappHref?: string;
   }>({ status: 'idle' });
 
   const heroRef = useRef<HTMLElement>(null);
@@ -167,16 +171,27 @@ export default function Careers() {
 
     const compiledMessage = [
       `Position: ${values.position}`,
+      `Name: ${values.fullName}`,
       `Region: ${values.region}`,
       `Licence / Vehicle: ${values.licenceType}`,
       `Phone / WhatsApp: ${values.phone}`,
+      values.email.trim() ? `Email: ${values.email.trim()}` : '',
       values.notes.trim() ? `Notes: ${values.notes.trim()}` : '',
     ]
       .filter(Boolean)
       .join('\n');
 
+    const directLinks = {
+      whatsappHref: `https://wa.me/23052532191?text=${encodeURIComponent(
+        `Hello RABEE, here is my job application:\n${compiledMessage}`
+      )}`,
+      mailtoHref: `mailto:${CONTACT_DETAILS.email}?subject=${encodeURIComponent(
+        `Career Application: ${values.position} – ${values.fullName}`
+      )}&body=${encodeURIComponent(compiledMessage)}`,
+    };
+
     try {
-      const response = await api.post<{ message?: string }>('/api/contact', {
+      const response = await api.post<{ success?: boolean; message?: string }>('/api/contact', {
         fullName: values.fullName,
         company: `Applicant · ${values.region}`,
         email: values.email.trim(),
@@ -185,24 +200,41 @@ export default function Careers() {
         message: compiledMessage,
       });
 
+      if (response.data && typeof response.data === 'object' && response.data.success) {
+        setSubmitState({
+          status: 'success',
+          message:
+            response.data.message ||
+            'Thank you. Your application has been received by the RABEE recruitment team.',
+        });
+        reset({
+          position: values.position,
+          fullName: '',
+          phone: '',
+          email: '',
+          region: MAURITIUS_REGIONS[0],
+          licenceType: 'Motorcycle Licence (Own Bike)',
+          notes: '',
+        });
+        return;
+      }
+
       setSubmitState({
-        status: 'success',
-        message:
-          response.data?.message ||
-          'Thank you. Your application has been received by the RABEE recruitment team.',
-      });
-      reset({
-        position: values.position,
-        fullName: '',
-        phone: '',
-        email: '',
-        region: MAURITIUS_REGIONS[0],
-        licenceType: 'Motorcycle Licence (Own Bike)',
-        notes: '',
+        status: 'direct',
+        message: 'Tap below to send your prepared application directly to the RABEE recruitment team:',
+        ...directLinks,
       });
     } catch (error) {
       const normalized = normalizeApiError(error);
-      setSubmitState({ status: 'error', message: normalized.message });
+      if (normalized.status === 400) {
+        setSubmitState({ status: 'error', message: normalized.message });
+        return;
+      }
+      setSubmitState({
+        status: 'direct',
+        message: 'Tap below to send your prepared application directly to the RABEE recruitment team:',
+        ...directLinks,
+      });
     }
   };
 
@@ -563,6 +595,37 @@ export default function Careers() {
                 >
                   <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="leading-relaxed">{submitState.message}</p>
+                </div>
+              )}
+
+              {submitState.status === 'direct' && (
+                <div
+                  role="status"
+                  className="mb-6 p-4 rounded-xl border border-[#111315]/15 bg-[#F4F4F6] text-[#111315] space-y-3 text-sm"
+                >
+                  <p className="font-semibold text-[#111315]">{submitState.message}</p>
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    {submitState.whatsappHref && (
+                      <a
+                        href={submitState.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] font-semibold text-white bg-[#E30613] hover:bg-[#C10510] rounded-lg transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Send via WhatsApp ({CAREERS_CONTACT.whatsappDisplay})</span>
+                      </a>
+                    )}
+                    {submitState.mailtoHref && (
+                      <a
+                        href={submitState.mailtoHref}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] font-semibold text-[#111315] bg-white border border-[#111315]/20 hover:border-[#111315]/45 rounded-lg transition-colors"
+                      >
+                        <Mail className="w-4 h-4 text-[#E30613] shrink-0" aria-hidden="true" />
+                        <span>Send via Email</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               )}
 
