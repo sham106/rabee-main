@@ -45,7 +45,9 @@ import operationsTeamImg from '../assets/images/about_operations_team_1795463483
 export const SITE_IMAGES = {
   heroFleet: heroFleetImg,
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
-  careersRiderPoster: '/assets/aistudio/image_bbcce0b1.png',
+  // Web-optimised copy for display; the full-resolution PNG is offered as a download.
+  careersRiderPoster: '/assets/aistudio/careers_rider_poster.webp',
+  careersRiderPosterDownload: '/assets/aistudio/image_bbcce0b1.png',
   expressCourier: expressCourierImg,
   businessFreight: businessFreightImg,
   lastMileDispatch: lastMileDispatchImg,
@@ -282,9 +284,30 @@ export interface CareerOpening {
   summary: string;
   responsibilities: string[];
   requirements: string[];
+  /** Short at-a-glance facts shown as chips (keep to 3-5, each a few words). */
+  facts: string[];
+  /** Optional. Add only once the client confirms it, e.g. 'From Rs 18,000 / month'. */
+  pay?: string;
   posterImage?: string;
+  posterDownload?: string;
   posterAlt?: string;
 }
+
+/** General recruitment contact (WhatsApp-first). */
+export const CAREERS_CONTACT = {
+  whatsappDisplay: '5253 2191',
+  whatsappHref:
+    'https://wa.me/23052532191?text=Hello%20RABEE%2C%20I%20would%20like%20to%20ask%20about%20job%20opportunities.',
+  telHref: 'tel:+23052532191',
+} as const;
+
+/** Shown in the 'Life at RABEE' band. Wording follows the client's own recruitment poster. */
+export const CAREER_HIGHLIGHTS = [
+  { id: 'coverage', title: 'Nationwide coverage', detail: 'Routes across the whole island, coast to highlands.' },
+  { id: 'reliable', title: 'Fast & reliable', detail: 'Punctual dispatch and on-time doorstep handovers.' },
+  { id: 'secure', title: 'Safe & secure deliveries', detail: 'Every parcel protected from pickup to doorstep.' },
+  { id: 'team', title: 'A team that delivers', detail: 'Work alongside coordinators and riders who back each other.' },
+] as const;
 
 export const CAREER_OPENINGS: CareerOpening[] = [
   {
@@ -312,7 +335,14 @@ export const CAREER_OPENINGS: CareerOpening[] = [
       'Android or iOS smartphone for route coordination and barcode payment scanning',
       'Punctual, trustworthy, and courteous attitude at every doorstep interaction',
     ],
+    facts: [
+      'Full-time',
+      'Island-wide routes',
+      'Motorcycle or light-vehicle licence',
+      'Smartphone needed',
+    ],
     posterImage: SITE_IMAGES.careersRiderPoster,
+    posterDownload: SITE_IMAGES.careersRiderPosterDownload,
     posterAlt:
       'RABEE LTD recruitment poster: Riders for Delivery Across Mauritius, WhatsApp 52532191',
   },
