@@ -338,7 +338,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
       'Punctual, trustworthy, and courteous attitude at every doorstep interaction',
     ],
     facts: [
-      'Full-time',
+      'Full-time/ Part-time',
       'Island-wide routes',
       'Motorcycle or light-vehicle licence',
       'Smartphone needed',
