@@ -33,6 +33,7 @@ export default function Home() {
   const prefersReducedMotion = useReducedMotion();
   const [activeHub, setActiveHub] = useState<MauritiusHub>(MAURITIUS_HUBS[0]);
   const [cardMode, setCardMode] = useState<'send' | 'track'>('send');
+  const [heroPhotoOk, setHeroPhotoOk] = useState(true);
 
   const [activeStageId, setActiveStageId] = useState<string>(DISPATCH_STAGES[0].id);
   const activeStage =
@@ -46,12 +47,36 @@ export default function Home() {
     <div>
       {/* Hero: light Mauritian morning — pale hills, island route map, RABEE van */}
       <section className="relative isolate overflow-hidden" style={HERO_BACKGROUND}>
-        <HillsBackdrop className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[clamp(200px,36vw,420px)]" />
+        {heroPhotoOk ? (
+          <>
+            {/* Real island photograph */}
+            <img
+              src={SITE_IMAGES.heroIsland}
+              alt=""
+              aria-hidden="true"
+              fetchPriority="high"
+              decoding="async"
+              onError={() => setHeroPhotoOk(false)}
+              className="pointer-events-none absolute inset-0 -z-10 w-full h-full object-cover object-[62%_38%]"
+            />
+            {/* Readability scrims: frosted white behind the text, fading to the next section */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white/85 via-white/40 to-white/10 lg:bg-gradient-to-r lg:from-white/92 lg:via-white/55 lg:to-white/0"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[min(85vw,360px)] md:h-[clamp(200px,32vw,380px)] bg-gradient-to-t from-[#F4F4F6] from-30% via-[#F4F4F6]/70 to-transparent"
+            />
+          </>
+        ) : (
+          <HillsBackdrop className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[clamp(200px,36vw,420px)]" />
+        )}
 
         {/* RABEE van: cropped from the supplied photo, parked on the hills at the right edge */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-2 z-[5] w-[clamp(190px,22vw,320px)] aspect-[536/580] overflow-hidden mix-blend-multiply"
+          className="pointer-events-none absolute bottom-2 right-[-3vw] md:right-0 z-[5] w-[min(70vw,300px)] md:w-[clamp(220px,34vw,320px)] lg:w-[clamp(240px,22vw,320px)] aspect-[536/580] overflow-hidden mix-blend-multiply"
         >
           <SafeImage
             src={SITE_IMAGES.heroStudioVan}
@@ -61,7 +86,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-56 sm:pt-12 sm:pb-64 md:pb-80 lg:pt-14 lg:pb-28">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-[80vw] sm:pt-12 sm:pb-[340px] md:pb-80 lg:pt-14 lg:pb-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
             {/* Left: promise + Send / Track card */}
             <motion.div
@@ -84,11 +109,11 @@ export default function Home() {
               </p>
 
               {/* Send / Track card */}
-              <div className="mt-6 sm:mt-8 rounded-2xl bg-white border border-[#111315]/10 p-3.5 sm:p-5 shadow-[0_24px_60px_-24px_rgba(17,19,21,0.35)]">
+              <div className="mt-6 sm:mt-8 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/80 ring-1 ring-[#111315]/5 p-3.5 sm:p-5 shadow-[0_24px_60px_-24px_rgba(17,19,21,0.45)]">
                 <div
                   role="tablist"
                   aria-label="What would you like to do?"
-                  className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F4F4F6]"
+                  className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#111315]/[0.06]"
                 >
                   {(
                     [
@@ -215,13 +240,15 @@ export default function Home() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-7 min-w-0 lg:pr-[22%]"
+              className="lg:col-span-7 min-w-0 lg:pr-[32%]"
             >
-              <MauritiusRouteMap
-                activeHubId={activeHub.id}
-                onSelectHub={setActiveHub}
-                showReadout={false}
-              />
+              <div className="rounded-3xl border border-white/70 bg-white/35 backdrop-blur-md ring-1 ring-[#111315]/5 p-3 sm:p-5 shadow-[0_24px_60px_-28px_rgba(17,19,21,0.45)]">
+                <MauritiusRouteMap
+                  activeHubId={activeHub.id}
+                  onSelectHub={setActiveHub}
+                  showReadout={false}
+                />
+              </div>
             </motion.div>
           </div>
         </div>
