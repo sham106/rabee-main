@@ -643,7 +643,7 @@ export function createApiApp(): Express {
     // Career applications may omit email: riders usually apply by phone / WhatsApp.
     const isCareerApplication = subject.startsWith('Career Application');
     const emailOptional = isCareerApplication && email === '';
-    if (!emailOptional && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160)) {
+    if (!emailOptional && (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
       res.status(400).json({ success: false, message: 'Please provide a valid email address.' });
       return;
     }
