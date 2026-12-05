@@ -640,8 +640,15 @@ export function createApiApp(): Express {
       res.status(400).json({ success: false, message: 'Please provide a valid full name.' });
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
+    // Career applications may omit email: riders usually apply by phone / WhatsApp.
+    const isCareerApplication = subject.startsWith('Career Application');
+    const emailOptional = isCareerApplication && email === '';
+    if (!emailOptional && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160)) {
       res.status(400).json({ success: false, message: 'Please provide a valid email address.' });
+      return;
+    }
+    if (emailOptional && !phone) {
+      res.status(400).json({ success: false, message: 'Please provide a phone number or email.' });
       return;
     }
     if (phone && !/^[0-9+\-\s()]{7,20}$/.test(phone)) {
