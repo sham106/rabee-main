@@ -407,32 +407,6 @@ export function MauritiusRouteMap({
         </svg>
       </div>
 
-      {/* Phone-friendly corridor picker: big touch targets, scrolls sideways */}
-      <div
-        role="group"
-        aria-label="Choose a delivery corridor"
-        className="md:hidden -mx-4 px-4 flex gap-2 overflow-x-auto pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {MAURITIUS_HUBS.map((hub) => {
-          const isSelected = hub.id === activeHub.id;
-          return (
-            <button
-              key={`chip-${hub.id}`}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => handleSelect(hub)}
-              className={`snap-start shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                isSelected
-                  ? 'bg-[#111315] text-white border-[#111315]'
-                  : 'bg-white text-[#181B1E] border-[#111315]/20 hover:border-[#111315]/45'
-              }`}
-            >
-              {hub.name}
-            </button>
-          );
-        })}
-      </div>
-
       {showReadout && (
       <motion.div
         key={activeHub.id}
