@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { CheckCircle2, Clock, Mail, MapPin, Phone, AlertCircle } from 'lucide-react';
-import { CONTACT_PLACEHOLDERS } from '../../data/siteContent';
+import { CONTACT_DETAILS } from '../../data/siteContent';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { api, normalizeApiError } from '../../services/api';
 
@@ -103,14 +103,14 @@ export default function Contact() {
       {/* Main Content */}
       <section className="py-8 sm:py-16 lg:py-20 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Contact Information Placeholders (Second on mobile so form is reachable immediately) */}
+          {/* Contact Information (Second on mobile so form is reachable immediately) */}
           <aside className="order-2 lg:order-1 lg:col-span-5 space-y-6 sm:space-y-8">
             <div>
               <h2 className="text-xl font-bold text-[#111315] mb-2.5 sm:mb-3">
                 Office &amp; Direct Channels
               </h2>
               <p className="text-sm text-[#181B1E]/75 leading-relaxed">
-                {CONTACT_PLACEHOLDERS.notice}
+                {CONTACT_DETAILS.notice}
               </p>
             </div>
 
@@ -119,12 +119,12 @@ export default function Contact() {
                 <MapPin className="w-5 h-5 text-[#C10510] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <h3 className="text-sm font-semibold text-[#111315]">
-                    {CONTACT_PLACEHOLDERS.officeLabel}
+                    {CONTACT_DETAILS.officeLabel}
                   </h3>
                   <p className="mt-1 text-sm text-[#181B1E]/80">
-                    {CONTACT_PLACEHOLDERS.addressLines[0]}
+                    {CONTACT_DETAILS.addressLines[0]}
                     <br />
-                    {CONTACT_PLACEHOLDERS.addressLines[1]}
+                    {CONTACT_DETAILS.addressLines[1]}
                   </p>
                 </div>
               </div>
@@ -134,7 +134,12 @@ export default function Contact() {
                 <div>
                   <h3 className="text-sm font-semibold text-[#111315]">Telephone</h3>
                   <p className="mt-1 text-sm text-[#181B1E]/80 tabular-nums">
-                    {CONTACT_PLACEHOLDERS.phonePlaceholder}
+                    <a
+                      href={CONTACT_DETAILS.telHref}
+                      className="font-medium text-[#111315] hover:text-[#C10510] underline underline-offset-4 decoration-[#111315]/25 hover:decoration-[#C10510] transition-colors"
+                    >
+                      {CONTACT_DETAILS.phoneDisplay}
+                    </a>
                   </p>
                 </div>
               </div>
@@ -144,7 +149,12 @@ export default function Contact() {
                 <div>
                   <h3 className="text-sm font-semibold text-[#111315]">Email</h3>
                   <p className="mt-1 text-sm text-[#181B1E]/80 break-all">
-                    {CONTACT_PLACEHOLDERS.emailPlaceholder}
+                    <a
+                      href={CONTACT_DETAILS.emailHref}
+                      className="font-medium text-[#111315] hover:text-[#C10510] underline underline-offset-4 decoration-[#111315]/25 hover:decoration-[#C10510] transition-colors"
+                    >
+                      {CONTACT_DETAILS.email}
+                    </a>
                   </p>
                 </div>
               </div>
@@ -154,7 +164,7 @@ export default function Contact() {
                 <div>
                   <h3 className="text-sm font-semibold text-[#111315]">Office Hours</h3>
                   <p className="mt-1 text-sm text-[#181B1E]/80 tabular-nums">
-                    {CONTACT_PLACEHOLDERS.hoursPlaceholder}
+                    {CONTACT_DETAILS.hoursDisplay}
                   </p>
                 </div>
               </div>

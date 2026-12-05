@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { BrandMark } from '../common/BrandMark';
-import { CONTACT_PLACEHOLDERS, PUBLIC_NAV_LINKS, SERVICES_CONTENT } from '../../data/siteContent';
+import { CONTACT_DETAILS, PUBLIC_NAV_LINKS, SERVICES_CONTENT } from '../../data/siteContent';
 
 export function PublicFooter() {
   const currentYear = new Date().getFullYear();
@@ -70,25 +70,39 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Contact & Social Placeholders */}
+          {/* Contact Details */}
           <div className="col-span-2 lg:col-span-3 space-y-4">
             <div>
               <h3 className="text-xs font-semibold tracking-[0.04em] text-[#FFFFFF] mb-3.5">
                 Contact Details
               </h3>
               <ul className="space-y-1.5 text-sm text-[#FFFFFF]/85">
-                <li>{CONTACT_PLACEHOLDERS.addressLines[0]}</li>
-                <li>{CONTACT_PLACEHOLDERS.addressLines[1]}</li>
-                <li className="pt-1 tabular-nums">{CONTACT_PLACEHOLDERS.phonePlaceholder}</li>
-                <li className="break-all">{CONTACT_PLACEHOLDERS.emailPlaceholder}</li>
+                <li>{CONTACT_DETAILS.addressLines[0]}</li>
+                <li>{CONTACT_DETAILS.addressLines[1]}</li>
+                <li className="pt-1 tabular-nums">
+                  <a
+                    href={CONTACT_DETAILS.telHref}
+                    className="hover:text-[#FFFFFF] underline decoration-[#FFFFFF]/35 underline-offset-4 hover:decoration-[#FFFFFF] transition-colors"
+                  >
+                    {CONTACT_DETAILS.phoneDisplay}
+                  </a>
+                </li>
+                <li className="break-all">
+                  <a
+                    href={CONTACT_DETAILS.emailHref}
+                    className="hover:text-[#FFFFFF] underline decoration-[#FFFFFF]/35 underline-offset-4 hover:decoration-[#FFFFFF] transition-colors"
+                  >
+                    {CONTACT_DETAILS.email}
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
               <p className="text-xs font-semibold tracking-[0.04em] text-[#FFFFFF] mb-1.5">
-                Social Channels
+                Operating Hours
               </p>
-              <p className="text-xs text-[#FFFFFF]/70">
-                LinkedIn · Facebook · Instagram (Official links pending publication)
+              <p className="text-xs text-[#FFFFFF]/75 tabular-nums">
+                {CONTACT_DETAILS.hoursDisplay}
               </p>
             </div>
           </div>
