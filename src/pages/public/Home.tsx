@@ -46,7 +46,10 @@ export default function Home() {
   return (
     <div>
       {/* Hero: light Mauritian morning — pale hills, island route map, RABEE van */}
-      <section className="relative isolate overflow-hidden" style={HERO_BACKGROUND}>
+      <section
+        className="relative isolate overflow-hidden -mt-[65px] pt-[65px] sm:-mt-[69px] sm:pt-[69px]"
+        style={HERO_BACKGROUND}
+      >
         {heroPhotoOk ? (
           <>
             {/* Real island photograph */}
