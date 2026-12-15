@@ -11,49 +11,31 @@ export interface ServiceItem {
   imageAlt: string;
 }
 
-export interface PillarItem {
-  id: string;
-  index: string;
-  title: string;
-  description: string;
-}
-
 export interface ValueItem {
   id: string;
   title: string;
   description: string;
 }
 
-export interface DispatchStage {
-  id: string;
-  step: string;
-  label: string;
-  headline: string;
-  summary: string;
-  commitment: string;
-  doorstepDetail: string;
-}
-
 // Imported as modules so Vite bundles and hashes them. Raw '/src/...' URL strings only
 // resolve in the dev server and 404 in a production build.
-import heroFleetImg from '../assets/images/hero_logistics_fleet_1795463482475.jpg';
-import expressCourierImg from '../assets/images/service_express_courier_1795463481828.jpg';
-import businessFreightImg from '../assets/images/service_business_freight_1795463483458.jpg';
-import lastMileDispatchImg from '../assets/images/service_last_mile_dispatch_1795463482603.jpg';
-import operationsTeamImg from '../assets/images/about_operations_team_1795463483580.jpg';
+import parcelHandoverImg from '../assets/images/parcel_handover.webp';
+import vanLoadingImg from '../assets/images/van_loading.webp';
+import vanReadyImg from '../assets/images/van_ready.webp';
+import vanCutoutImg from '../assets/images/rabee_van_cutout.webp';
+import ridersWantedImg from '../assets/images/riders_wanted.webp';
 
 export const SITE_IMAGES = {
-  heroFleet: heroFleetImg,
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
-  // Landscape photograph of a dramatic coastal island peak and shoreline
-  heroIsland: '/assets/aistudio/image_1aeceec3.png',
+  /** Transparent background; the van is cut off on its right, so keep that side against an edge. */
+  vanCutout: vanCutoutImg,
+  vanReady: vanReadyImg,
+  vanLoading: vanLoadingImg,
+  parcelHandover: parcelHandoverImg,
+  ridersWanted: ridersWantedImg,
   // Web-optimised copy for display; the full-resolution PNG is offered as a download.
   careersRiderPoster: '/assets/aistudio/careers_rider_poster.webp',
   careersRiderPosterDownload: '/assets/aistudio/image_bbcce0b1.png',
-  expressCourier: expressCourierImg,
-  businessFreight: businessFreightImg,
-  lastMileDispatch: lastMileDispatchImg,
-  operationsTeam: operationsTeamImg,
 } as const;
 
 export const PUBLIC_NAV_LINKS = [
@@ -62,6 +44,46 @@ export const PUBLIC_NAV_LINKS = [
   { label: 'Services', to: '/services' },
   { label: 'Careers', to: '/careers' },
   { label: 'Contact', to: '/contact' },
+] as const;
+
+export const MAURITIUS_REGIONS = [
+  'Port Louis & North-West',
+  'Pamplemousses & Rivière du Rempart (North)',
+  'Plaines Wilhems & Moka (Central)',
+  'Flacq (East)',
+  'Grand Port & Savanne (South)',
+  'Black River (West)',
+] as const;
+
+/** Picture cards shown under the hero on the home page. */
+export const QUICK_ACTIONS = [
+  {
+    id: 'pickup',
+    title: 'Schedule a package pickup',
+    description: 'Tell us where and when. We collect and deliver.',
+    cta: 'Schedule a pickup',
+    to: '/pickup',
+    image: SITE_IMAGES.parcelHandover,
+    imageAlt: 'Courier handing over a RABEE parcel',
+  },
+  {
+    id: 'business',
+    title: 'Delivery for your business',
+    description: 'We take your products to your customers.',
+    cta: 'Request delivery services',
+    to: '/business',
+    image: SITE_IMAGES.vanLoading,
+    imageAlt: 'RABEE van being loaded with parcels',
+  },
+  {
+    id: 'rider',
+    title: 'Become a RABEE rider',
+    description: 'We are hiring riders across Mauritius.',
+    cta: 'Apply now',
+    to: '/careers#apply',
+    image: SITE_IMAGES.ridersWanted,
+    imageAlt: 'RABEE poster: riders for delivery across Mauritius',
+  },
 ] as const;
 
 export interface HeroDispatchMode {
@@ -141,8 +163,8 @@ export const SERVICES_CONTENT: ServiceItem[] = [
       'Prompt collection with zero depot bottlenecks',
       'Proactive arrival coordination before drop-off',
     ],
-    image: SITE_IMAGES.expressCourier,
-    imageAlt: 'RABEE uniformed courier handing a sealed parcel to an office reception manager',
+    image: SITE_IMAGES.parcelHandover,
+    imageAlt: 'Courier handing a RABEE parcel to a customer at a reception desk',
   },
   {
     id: 'business-logistics',
@@ -159,8 +181,8 @@ export const SERVICES_CONTENT: ServiceItem[] = [
       'Organized loading to protect fragile goods',
       'Direct communication with your operations team',
     ],
-    image: SITE_IMAGES.businessFreight,
-    imageAlt: 'Organized modern logistics distribution bay with stacked pallets and shelving',
+    image: SITE_IMAGES.vanLoading,
+    imageAlt: 'Courier loading RABEE parcels into a RABEE van',
   },
   {
     id: 'last-mile-dispatch',
@@ -177,72 +199,8 @@ export const SERVICES_CONTENT: ServiceItem[] = [
       'Trained, uniformed couriers at every doorstep',
       'Clear handover records for sender peace of mind',
     ],
-    image: SITE_IMAGES.lastMileDispatch,
-    imageAlt: 'Clean organized delivery vehicle cargo area with strapped parcel boxes ready for dispatch',
-  },
-];
-
-export const DISPATCH_STAGES: DispatchStage[] = [
-  {
-    id: 'pickup',
-    step: 'Stage 01',
-    label: 'Fast Intake',
-    headline: 'Collected promptly, routed immediately.',
-    summary:
-      'Instead of letting parcels sit overnight in sorting cages, consignments are checked, scanned, and staged directly into active regional runs as soon as they arrive.',
-    commitment: 'Zero holding backlogs',
-    doorstepDetail: 'Direct intake to active vehicle assignment',
-  },
-  {
-    id: 'transit',
-    step: 'Stage 02',
-    label: 'Direct Transit',
-    headline: 'Tight route windows across Mauritius.',
-    summary:
-      'Every vehicle leaves on disciplined departure schedules with systematically organized loads—keeping fragile parcels protected and cutting out unnecessary route detours.',
-    commitment: 'Punctual departure discipline',
-    doorstepDetail: 'Optimized island corridors with zero unscheduled stalls',
-  },
-  {
-    id: 'doorstep',
-    step: 'Stage 03',
-    label: 'Door Delivery',
-    headline: 'Delivered to your door, right on time.',
-    summary:
-      'Our couriers bring the parcel straight to your home or reception door, verify payment readiness in seconds, and complete a polite, respectful handover.',
-    commitment: 'True doorstep arrival',
-    doorstepDetail: 'Direct handoff to recipient with courteous service',
-  },
-];
-
-export const WHY_CHOOSE_RABEE: PillarItem[] = [
-  {
-    id: 'quick-delivery',
-    index: '01',
-    title: 'Speed Without Shortcuts',
-    description:
-      'Fast dispatch starts with disciplined staging. We move parcels onto active routes quickly so your delivery window stays short.',
-  },
-  {
-    id: 'zero-delays',
-    index: '02',
-    title: 'No Excuses, No Delays',
-    description:
-      'Fixed departure cutoffs and attentive route coordination keep consignments moving on schedule—even during busy retail periods.',
-  },
-  {
-    id: 'door-delivery',
-    index: '03',
-    title: 'True Doorstep Handover',
-    description:
-      'We deliver directly to your home or workplace door, treating every recipient with patience, clarity, and care.',
-  },
-  {
-    id: 'good-service',
-    index: '04',
-    title: 'Responsive Human Support',
-    description:
-      'When businesses or recipients have a question, they reach a real RABEE coordinator—not an endless automated loop.',
+    image: SITE_IMAGES.vanReady,
+    imageAlt: 'RABEE van with its rear doors open, stacked with RABEE parcels',
   },
 ];
 

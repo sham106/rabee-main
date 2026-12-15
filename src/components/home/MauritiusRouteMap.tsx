@@ -115,9 +115,12 @@ interface Landmark {
 const LANDMARKS: Landmark[] = [
   { id: 'pieter-both', name: 'Pieter Both', x: 168, y: 104, labelX: 177, labelY: 107, anchor: 'start' },
   { id: 'moka', name: 'Moka Range', x: 156, y: 150, labelX: 165, labelY: 153, anchor: 'start' },
-  { id: 'mamelles', name: 'Trois Mamelles', x: 104, y: 212, labelX: 113, labelY: 215, anchor: 'start' },
+  { id: 'mamelles', name: 'Trois Mamelles', x: 104, y: 212, labelX: 88, labelY: 233, anchor: 'start' },
   { id: 'le-morne', name: 'Le Morne', x: 66, y: 284, labelX: 56, labelY: 296, anchor: 'end' },
 ];
+
+// Main office (Highlands, Phoenix). x/y is the tip of the pin, on the same projection as the hubs.
+const MAIN_OFFICE = { name: 'Highlands', x: 141, y: 207 } as const;
 
 const AUTOPLAY_MS = 4200;
 
@@ -404,6 +407,35 @@ export function MauritiusRouteMap({
               </g>
             );
           })}
+
+          {/* Main office: a pin, so it reads differently from the round delivery towns */}
+          <g className="pointer-events-none">
+            <path
+              d={`M ${MAIN_OFFICE.x} ${MAIN_OFFICE.y} c -2.5 -5 -7.5 -7.5 -7.5 -13 a 7.5 7.5 0 0 1 15 0 c 0 5.5 -5 8 -7.5 13 Z`}
+              fill="#111315"
+              stroke="#FFFFFF"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+            <circle cx={MAIN_OFFICE.x} cy={MAIN_OFFICE.y - 13} r="2.8" fill="#FFFFFF" />
+            <text
+              x={MAIN_OFFICE.x + 12}
+              y={MAIN_OFFICE.y - 5}
+              fontSize="11.5"
+              fontWeight="700"
+              fill="#111315"
+              stroke="#FFFFFF"
+              strokeWidth="3.6"
+              strokeLinejoin="round"
+              paintOrder="stroke"
+              className="font-sans"
+            >
+              {MAIN_OFFICE.name}
+              <tspan x={MAIN_OFFICE.x + 12} dy="11" fontSize="9.5" fill="#C10510">
+                Main office
+              </tspan>
+            </text>
+          </g>
         </svg>
       </div>
 

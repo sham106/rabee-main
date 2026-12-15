@@ -9,6 +9,8 @@ import About from './pages/public/About';
 import Services from './pages/public/Services';
 import Careers from './pages/public/Careers';
 import Contact from './pages/public/Contact';
+import SchedulePickup from './pages/public/SchedulePickup';
+import BusinessDelivery from './pages/public/BusinessDelivery';
 import DriverLogin from './pages/driver/Login';
 import TrackPay from './pages/driver/TrackPay';
 import NotFound from './pages/NotFound';
@@ -45,6 +47,8 @@ export default function App() {
               <Route path="/services" element={<Services />} />
               <Route path="/careers" element={<Careers />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/pickup" element={<SchedulePickup />} />
+              <Route path="/business" element={<BusinessDelivery />} />
               <Route path="*" element={<NotFound />} />
             </Route>
 

@@ -26,6 +26,7 @@ import {
   CAREER_OPENINGS,
   CONTACT_DETAILS,
   CareerOpening,
+  MAURITIUS_REGIONS,
   SITE_IMAGES,
 } from '../../data/siteContent';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
@@ -42,15 +43,6 @@ interface JobApplicationValues {
 }
 
 const GENERAL_APPLICATION = 'General Application';
-
-const MAURITIUS_REGIONS = [
-  'Port Louis & North-West',
-  'Pamplemousses & Rivière du Rempart (North)',
-  'Plaines Wilhems & Moka (Central)',
-  'Flacq (East)',
-  'Grand Port & Savanne (South)',
-  'Black River (West)',
-] as const;
 
 const HIGHLIGHT_ICONS = {
   coverage: MapPinned,

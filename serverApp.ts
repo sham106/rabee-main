@@ -653,9 +653,12 @@ export function createApiApp(): Express {
       res.status(400).json({ success: false, message: 'Please provide a valid full name.' });
       return;
     }
-    // Career applications may omit email: riders usually apply by phone / WhatsApp.
+    // These forms ask for a phone / WhatsApp number instead, so email may be left empty.
     const isCareerApplication = subject.startsWith('Career Application');
-    const emailOptional = isCareerApplication && email === '';
+    const isPickupRequest = subject.startsWith('Pickup Request');
+    const isBusinessRequest = subject.startsWith('Business Delivery Request');
+    const emailOptional =
+      (isCareerApplication || isPickupRequest || isBusinessRequest) && email === '';
     if (!emailOptional && (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
       res.status(400).json({ success: false, message: 'Please provide a valid email address.' });
       return;
@@ -722,7 +725,13 @@ export function createApiApp(): Express {
       return;
     }
 
-    const categoryLabel = isCareerApplication ? 'Career Application' : 'Website Enquiry';
+    const categoryLabel = isCareerApplication
+      ? 'Career Application'
+      : isPickupRequest
+        ? 'Pickup Request'
+        : isBusinessRequest
+          ? 'Business Request'
+          : 'Website Enquiry';
     const emailSubject = stripHeaderBreaks(`[RABEE ${categoryLabel}] ${subject} (${referenceId})`);
     const textBody = [
       `Reference: ${referenceId}`,

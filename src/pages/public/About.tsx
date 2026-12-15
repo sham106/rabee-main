@@ -59,8 +59,8 @@ export default function About() {
             <div className="lg:col-span-6">
               <div className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px] rounded-xl overflow-hidden border border-[#111315]/12 bg-[#F4F4F6]">
                 <SafeImage
-                  src={SITE_IMAGES.operationsTeam}
-                  alt="RABEE operations coordinators planning punctual door-to-door delivery routes"
+                  src={SITE_IMAGES.vanLoading}
+                  alt="Courier loading RABEE parcels into a RABEE van"
                   className="w-full h-full object-cover"
                 />
               </div>
