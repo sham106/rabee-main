@@ -24,7 +24,6 @@ import parcelHandoverImg from '../assets/images/parcel_handover.webp';
 import vanLoadingImg from '../assets/images/van_loading.webp';
 import vanReadyImg from '../assets/images/van_ready.webp';
 import vanCutoutImg from '../assets/images/rabee_van_cutout.webp';
-import ridersWantedImg from '../assets/images/riders_wanted.webp';
 
 export const SITE_IMAGES = {
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
@@ -35,7 +34,6 @@ export const SITE_IMAGES = {
   vanReady: vanReadyImg,
   vanLoading: vanLoadingImg,
   parcelHandover: parcelHandoverImg,
-  ridersWanted: ridersWantedImg,
   // Web-optimised copy for display; the full-resolution PNG is offered as a download.
   careersRiderPoster: '/assets/aistudio/careers_rider_poster.webp',
   careersRiderPosterDownload: '/assets/aistudio/image_bbcce0b1.png',
@@ -58,34 +56,25 @@ export const MAURITIUS_REGIONS = [
   'Black River (West)',
 ] as const;
 
-/** Picture cards shown under the hero on the home page. */
+/** Shortcut cards that overlap the hero on the home page. The middle one is shown raised. */
 export const QUICK_ACTIONS = [
   {
     id: 'pickup',
-    title: 'Schedule a package pickup',
+    title: 'Schedule a Pickup',
     description: 'Tell us where and when. We collect and deliver.',
-    cta: 'Schedule a pickup',
     to: '/pickup',
-    image: SITE_IMAGES.parcelHandover,
-    imageAlt: 'Courier handing over a RABEE parcel',
   },
   {
     id: 'business',
-    title: 'Delivery for your business',
-    description: 'We take your products to your customers.',
-    cta: 'Request delivery services',
+    title: 'RABEE for Business',
+    description: 'Selling products? Request regular delivery to your customers.',
     to: '/business',
-    image: SITE_IMAGES.vanLoading,
-    imageAlt: 'RABEE van being loaded with parcels',
   },
   {
     id: 'rider',
-    title: 'Become a RABEE rider',
-    description: 'We are hiring riders across Mauritius.',
-    cta: 'Apply now',
+    title: 'Become a Rider',
+    description: 'We are hiring riders across Mauritius. Apply online.',
     to: '/careers#apply',
-    image: SITE_IMAGES.ridersWanted,
-    imageAlt: 'RABEE poster: riders for delivery across Mauritius',
   },
 ] as const;
 

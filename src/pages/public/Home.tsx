@@ -47,8 +47,8 @@ export default function Home() {
   return (
     <div>
       {/* Hero: Le Morne behind a frosted glass panel, with the RABEE van on the livery red */}
-      <section className="relative overflow-hidden bg-white">
-        <div className="absolute inset-x-0 top-0 h-[600px] lg:h-full lg:right-auto lg:w-[60%]" aria-hidden="true">
+      <section className="relative overflow-hidden bg-white pb-10 md:pb-20">
+        <div className="absolute inset-x-0 top-0 h-[600px] lg:h-[calc(100%-5rem)] lg:right-auto lg:w-[60%]" aria-hidden="true">
           <img
             src={SITE_IMAGES.heroIsland}
             alt=""
@@ -87,7 +87,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative mt-8 h-[min(92vw,460px)] lg:mt-0 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52%]">
+        <div className="relative mt-8 h-[min(92vw,460px)] lg:mt-0 lg:absolute lg:top-0 lg:bottom-20 lg:right-0 lg:h-auto lg:w-[52%]">
           <div className="absolute inset-x-0 top-0 bottom-[17%] bg-[#E30613] [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]">
             <SpeedStreaks />
           </div>
