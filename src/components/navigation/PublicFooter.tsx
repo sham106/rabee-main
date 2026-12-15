@@ -102,7 +102,28 @@ export function PublicFooter() {
 
         <div className="mt-10 pt-6 border-t border-[#FFFFFF]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#FFFFFF]/75">
           <p>&copy; {currentYear} RABEE LTD. All rights reserved. Mauritius.</p>
-          <p>Express Door-to-Door Parcel Delivery</p>
+          {/* Attribution required by the photo's CC BY 2.0 licence */}
+          <p>
+            Le Morne photo:{' '}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_peninsula_Le_Morne_in_Mauritius_(53698115579).jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-white"
+            >
+              dronepicr
+            </a>
+            ,{' '}
+            <a
+              href="https://creativecommons.org/licenses/by/2.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-white"
+            >
+              CC BY 2.0
+            </a>
+            , cropped
+          </p>
         </div>
       </div>
     </footer>

@@ -19,6 +19,7 @@ export interface ValueItem {
 
 // Imported as modules so Vite bundles and hashes them. Raw '/src/...' URL strings only
 // resolve in the dev server and 404 in a production build.
+import leMorneImg from '../assets/images/le_morne_mauritius.webp';
 import parcelHandoverImg from '../assets/images/parcel_handover.webp';
 import vanLoadingImg from '../assets/images/van_loading.webp';
 import vanReadyImg from '../assets/images/van_ready.webp';
@@ -27,6 +28,8 @@ import ridersWantedImg from '../assets/images/riders_wanted.webp';
 
 export const SITE_IMAGES = {
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
+  /** Le Morne, Mauritius. By dronepicr, CC BY 2.0: keep the credit in PublicFooter while this is used. */
+  heroIsland: leMorneImg,
   /** Transparent background; the van is cut off on its right, so keep that side against an edge. */
   vanCutout: vanCutoutImg,
   vanReady: vanReadyImg,

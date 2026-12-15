@@ -46,15 +46,27 @@ export default function Home() {
 
   return (
     <div>
-      {/* Hero: the RABEE van on a panel in the livery red */}
+      {/* Hero: Le Morne behind a frosted glass panel, with the RABEE van on the livery red */}
       <section className="relative overflow-hidden bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:min-h-[600px] lg:flex lg:items-center">
-          <div className="relative z-10 pt-9 sm:pt-14 lg:py-16 lg:w-[46%]">
-            <h1 className="text-[clamp(2.5rem,5.4vw,4.5rem)] leading-[1.02] tracking-[-0.035em] font-bold text-[#111315]">
+        <div className="absolute inset-x-0 top-0 h-[600px] lg:h-full lg:right-auto lg:w-[60%]" aria-hidden="true">
+          <img
+            src={SITE_IMAGES.heroIsland}
+            alt=""
+            fetchPriority="high"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-[46%_12%] lg:object-[42%_0%]"
+          />
+          {/* Fades to white so the van still stands on a clean floor */}
+          <div className="absolute inset-x-0 -bottom-0.5 h-2/5 lg:h-[30%] bg-gradient-to-t from-white from-25% to-transparent" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 sm:pt-52 lg:pt-44 lg:pb-12 lg:min-h-[640px] lg:flex lg:items-end">
+          <div className="relative z-10 lg:w-[46%] rounded-3xl border border-white/70 bg-white/70 backdrop-blur-xl p-5 sm:p-8 shadow-[0_24px_60px_-28px_rgba(17,19,21,0.45)]">
+            <h1 className="text-[clamp(2.25rem,4.8vw,3.9rem)] leading-[1.02] tracking-[-0.035em] font-bold text-[#111315]">
               Collected fast.{' '}
               <span className="block text-balance text-[#E30613]">At your door on time.</span>
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-[#181B1E]/80 max-w-[38ch]">
+            <p className="mt-5 text-base sm:text-lg text-[#181B1E] max-w-[38ch]">
               Door-to-door parcel delivery across Mauritius.
             </p>
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
