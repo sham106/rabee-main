@@ -8,10 +8,10 @@ const SITE_URL = 'https://www.rabeeltd.com';
 
 /**
  * Facebook and WhatsApp read link previews from the raw HTML without running JavaScript, so a
- * page that needs its own preview gets its own copy of index.html. Served at /careers by vercel.json.
+ * page that needs its own preview gets its own copy of index.html, served by the rewrites in vercel.json.
  */
+const CAREERS_PATHS = ['careers', 'careers/apply'];
 const CAREERS_PREVIEW = {
-  url: `${SITE_URL}/careers`,
   title: 'Now hiring: Freelance Delivery Drivers | RABEE LTD',
   description:
     'Deliver parcels across Mauritius with your own car. Flexible days, paid per parcel. Apply online in a minute.',
@@ -19,8 +19,9 @@ const CAREERS_PREVIEW = {
   imageAlt: 'RABEE LTD is hiring freelance delivery drivers across Mauritius',
 };
 
-function buildCareersHtml(html: string): string {
-  const { url, title, description, image, imageAlt } = CAREERS_PREVIEW;
+function buildCareersHtml(html: string, pagePath: string): string {
+  const url = `${SITE_URL}/${pagePath}`;
+  const { title, description, image, imageAlt } = CAREERS_PREVIEW;
   const replaceTag = (source: string, pattern: RegExp, tag: string) => {
     if (!pattern.test(source)) throw new Error(`Careers preview: no match for ${pattern}`);
     return source.replace(pattern, tag);
@@ -84,8 +85,13 @@ export default defineConfig(() => {
           }
           const distDir = path.resolve(__dirname, 'dist');
           const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-          fs.mkdirSync(path.join(distDir, 'careers'), {recursive: true});
-          fs.writeFileSync(path.join(distDir, 'careers', 'index.html'), buildCareersHtml(html));
+          for (const pagePath of CAREERS_PATHS) {
+            fs.mkdirSync(path.join(distDir, pagePath), {recursive: true});
+            fs.writeFileSync(
+              path.join(distDir, pagePath, 'index.html'),
+              buildCareersHtml(html, pagePath)
+            );
+          }
         },
       },
     ],

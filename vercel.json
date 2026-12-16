@@ -12,6 +12,10 @@
       "destination": "/careers/index.html"
     },
     {
+      "source": "/careers/apply",
+      "destination": "/careers/apply/index.html"
+    },
+    {
       "source": "/((?!api/|assets/|src/assets/).*)",
       "destination": "/index.html"
     }

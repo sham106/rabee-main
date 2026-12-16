@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowDown,
@@ -66,9 +67,10 @@ const prefersReducedMotion = () =>
   typeof window.matchMedia === 'function' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function Careers() {
+/** `formOnly` is the /careers/apply page: just the application form, for links shared on social media. */
+export default function Careers({ formOnly = false }: { formOnly?: boolean }) {
   useDocumentTitle(
-    'Careers – Join RABEE Across Mauritius',
+    formOnly ? 'Apply to Drive with RABEE' : 'Careers – Join RABEE Across Mauritius',
     'Explore open positions at RABEE LTD in Mauritius and apply directly via WhatsApp or online.'
   );
 
@@ -233,310 +235,314 @@ export default function Careers() {
 
   return (
     <div>
-      {/* Hero */}
-      <section
-        ref={heroRef}
-        className="relative isolate overflow-hidden"
-        style={HERO_BACKGROUND}
-        aria-labelledby="careers-title"
-      >
-        <HillsBackdrop className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[clamp(110px,18vw,230px)]" />
-
-        {/* Van, parked on the hills (tablet and up) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-1 z-[5] hidden md:block w-[clamp(180px,22vw,300px)] aspect-[536/580] overflow-hidden mix-blend-multiply"
-        >
-          <SafeImage
-            src={SITE_IMAGES.heroStudioVan}
-            alt=""
-            className="absolute max-w-none w-[167.2%] left-[-67.2%] top-[-74.1%] select-none"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-32 sm:pt-12 sm:pb-36 md:pb-40 lg:pt-16 lg:pb-44">
-          <p className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#9A040C] bg-[#FFF1F2] border border-[#E30613]/20 rounded-full pl-2.5 pr-3 py-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E30613]" aria-hidden="true" />
-            Careers at RABEE
-          </p>
-          <h1
-            id="careers-title"
-            className="mt-4 max-w-[18ch] text-[clamp(2.1rem,6vw,3.5rem)] leading-[1.05] tracking-[-0.03em] font-bold text-[#111315] text-balance"
+      {!formOnly && (
+        <>
+          {/* Hero */}
+          <section
+            ref={heroRef}
+            className="relative isolate overflow-hidden"
+            style={HERO_BACKGROUND}
+            aria-labelledby="careers-title"
           >
-            Drive with the team that <span className="text-[#E30613]">delivers Mauritius.</span>
-          </h1>
-          <p className="mt-4 max-w-[52ch] text-[15px] sm:text-base text-[#181B1E]/80 leading-relaxed">
-            We are hiring freelance delivery drivers for routes across the island. The
-            quickest way to apply is a message on WhatsApp.
-          </p>
+            <HillsBackdrop className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-[clamp(110px,18vw,230px)]" />
 
-          <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row gap-3 sm:items-center">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[50px] text-sm font-semibold text-white bg-[#E30613] hover:bg-[#C10510] rounded-xl shadow-[0_12px_24px_-10px_rgba(227,6,19,0.7)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315]"
+            {/* Van, parked on the hills (tablet and up) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 bottom-1 z-[5] hidden md:block w-[clamp(180px,22vw,300px)] aspect-[536/580] overflow-hidden mix-blend-multiply"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span className="tabular-nums">Apply on WhatsApp · {CAREERS_CONTACT.whatsappDisplay}</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => scrollToId('roles')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[50px] text-sm font-semibold text-[#111315] bg-white border border-[#111315]/20 hover:border-[#111315]/45 rounded-xl transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
-            >
-              <span>
-                See {CAREER_OPENINGS.length === 1 ? 'the open role' : 'open roles'}
-              </span>
-              <ArrowDown className="w-4 h-4 shrink-0 text-[#E30613]" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </section>
+              <SafeImage
+                src={SITE_IMAGES.heroStudioVan}
+                alt=""
+                className="absolute max-w-none w-[167.2%] left-[-67.2%] top-[-74.1%] select-none"
+              />
+            </div>
 
-      {/* Open roles */}
-      <section
-        id="roles"
-        className="bg-[#F4F4F6] py-10 sm:py-14 lg:py-16 scroll-mt-16"
-        aria-labelledby="roles-title"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4 mb-5 sm:mb-7">
-            <h2
-              id="roles-title"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111315]"
-            >
-              Open positions
-            </h2>
-            <p className="text-xs sm:text-sm font-semibold text-[#181B1E]/75 tabular-nums">
-              {CAREER_OPENINGS.length} {CAREER_OPENINGS.length === 1 ? 'role' : 'roles'} · Mauritius
-            </p>
-          </div>
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-32 sm:pt-12 sm:pb-36 md:pb-40 lg:pt-16 lg:pb-44">
+              <p className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#9A040C] bg-[#FFF1F2] border border-[#E30613]/20 rounded-full pl-2.5 pr-3 py-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E30613]" aria-hidden="true" />
+                Careers at RABEE
+              </p>
+              <h1
+                id="careers-title"
+                className="mt-4 max-w-[18ch] text-[clamp(2.1rem,6vw,3.5rem)] leading-[1.05] tracking-[-0.03em] font-bold text-[#111315] text-balance"
+              >
+                Drive with the team that <span className="text-[#E30613]">delivers Mauritius.</span>
+              </h1>
+              <p className="mt-4 max-w-[52ch] text-[15px] sm:text-base text-[#181B1E]/80 leading-relaxed">
+                We are hiring freelance delivery drivers for routes across the island. The
+                quickest way to apply is a message on WhatsApp.
+              </p>
 
-          <div className="space-y-4">
-            {CAREER_OPENINGS.map((job) => {
-              const isOpen = openJobId === job.id;
-              return (
-                <article
-                  key={job.id}
-                  id={job.id}
-                  className="bg-white border border-[#111315]/12 rounded-2xl scroll-mt-20"
+              <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row gap-3 sm:items-center">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[50px] text-sm font-semibold text-white bg-[#E30613] hover:bg-[#C10510] rounded-xl shadow-[0_12px_24px_-10px_rgba(227,6,19,0.7)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315]"
                 >
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={`${job.id}-details`}
-                      onClick={() => setOpenJobId(isOpen ? null : job.id)}
-                      className="w-full text-left p-5 sm:p-7 flex items-start justify-between gap-4 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
-                    >
-                      <span className="min-w-0">
-                        <span className="block text-xs font-semibold text-[#C10510] mb-1.5">
-                          {job.department} · {job.employmentType} · {job.location}
-                        </span>
-                        <span className="block text-xl sm:text-2xl font-bold tracking-tight text-[#111315] text-balance">
-                          {job.headline}
-                        </span>
-                        <span className="mt-3 flex flex-wrap gap-2">
-                          {[...(job.pay ? [job.pay] : []), ...job.facts].map((fact) => (
-                            <span
-                              key={fact}
-                              className="inline-flex items-center px-2.5 py-1 text-xs font-medium text-[#181B1E] bg-[#F4F4F6] border border-[#111315]/10 rounded-full"
-                            >
-                              {fact}
-                            </span>
-                          ))}
-                        </span>
-                      </span>
-                      <ChevronDown
-                        className={`w-5 h-5 mt-1 shrink-0 text-[#111315]/70 transition-transform ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </h3>
+                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span className="tabular-nums">Apply on WhatsApp · {CAREERS_CONTACT.whatsappDisplay}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => scrollToId('roles')}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[50px] text-sm font-semibold text-[#111315] bg-white border border-[#111315]/20 hover:border-[#111315]/45 rounded-xl transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
+                >
+                  <span>
+                    See {CAREER_OPENINGS.length === 1 ? 'the open role' : 'open roles'}
+                  </span>
+                  <ArrowDown className="w-4 h-4 shrink-0 text-[#E30613]" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </section>
 
-                  {isOpen && (
-                    <div
-                      id={`${job.id}-details`}
-                      className="px-5 pb-5 sm:px-7 sm:pb-7 space-y-6"
-                    >
-                      <p className="text-sm sm:text-base text-[#181B1E]/85 leading-relaxed max-w-[68ch]">
-                        {job.summary}
-                      </p>
+          {/* Open roles */}
+          <section
+            id="roles"
+            className="bg-[#F4F4F6] py-10 sm:py-14 lg:py-16 scroll-mt-16"
+            aria-labelledby="roles-title"
+          >
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-end justify-between gap-4 mb-5 sm:mb-7">
+                <h2
+                  id="roles-title"
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111315]"
+                >
+                  Open positions
+                </h2>
+                <p className="text-xs sm:text-sm font-semibold text-[#181B1E]/75 tabular-nums">
+                  {CAREER_OPENINGS.length} {CAREER_OPENINGS.length === 1 ? 'role' : 'roles'} · Mauritius
+                </p>
+              </div>
 
-                      {/* Apply actions come before the long lists */}
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-                        <a
-                          href={job.whatsappHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] text-sm font-semibold text-white bg-[#E30613] hover:bg-[#C10510] rounded-xl transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315]"
+              <div className="space-y-4">
+                {CAREER_OPENINGS.map((job) => {
+                  const isOpen = openJobId === job.id;
+                  return (
+                    <article
+                      key={job.id}
+                      id={job.id}
+                      className="bg-white border border-[#111315]/12 rounded-2xl scroll-mt-20"
+                    >
+                      <h3>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={`${job.id}-details`}
+                          onClick={() => setOpenJobId(isOpen ? null : job.id)}
+                          className="w-full text-left p-5 sm:p-7 flex items-start justify-between gap-4 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
                         >
-                          <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          <span className="tabular-nums">
-                            Apply on WhatsApp · {job.whatsappDisplay}
+                          <span className="min-w-0">
+                            <span className="block text-xs font-semibold text-[#C10510] mb-1.5">
+                              {job.department} · {job.employmentType} · {job.location}
+                            </span>
+                            <span className="block text-xl sm:text-2xl font-bold tracking-tight text-[#111315] text-balance">
+                              {job.headline}
+                            </span>
+                            <span className="mt-3 flex flex-wrap gap-2">
+                              {[...(job.pay ? [job.pay] : []), ...job.facts].map((fact) => (
+                                <span
+                                  key={fact}
+                                  className="inline-flex items-center px-2.5 py-1 text-xs font-medium text-[#181B1E] bg-[#F4F4F6] border border-[#111315]/10 rounded-full"
+                                >
+                                  {fact}
+                                </span>
+                              ))}
+                            </span>
                           </span>
-                        </a>
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-                          <a
-                            href={`tel:+230${job.whatsappDisplay.replace(/\s+/g, '')}`}
-                            className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors tabular-nums whitespace-nowrap"
-                          >
-                            <Phone className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
-                            <span>Call {job.whatsappDisplay}</span>
-                          </a>
-                          <button
-                            type="button"
-                            onClick={() => handleApplyOnline(job)}
-                            className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors whitespace-nowrap cursor-pointer"
-                          >
-                            <span>Apply online</span>
-                            <ArrowDown className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
-                          </button>
-                        </div>
-                      </div>
+                          <ChevronDown
+                            className={`w-5 h-5 mt-1 shrink-0 text-[#111315]/70 transition-transform ${
+                              isOpen ? 'rotate-180' : ''
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </h3>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-[#111315]/12">
-                        <div>
-                          <h4 className="text-sm font-bold text-[#111315] mb-3">
-                            Key responsibilities
-                          </h4>
-                          <ul className="space-y-2.5 text-sm text-[#181B1E]/85">
-                            {job.responsibilities.map((item) => (
-                              <li key={item} className="flex items-start gap-2.5">
-                                <span className="text-[#C10510] shrink-0" aria-hidden="true">
-                                  —
-                                </span>
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <h4 className="text-sm font-bold text-[#111315] mb-3">What we look for</h4>
-                          <ul className="space-y-2.5 text-sm text-[#181B1E]/85">
-                            {job.requirements.map((item) => (
-                              <li key={item} className="flex items-start gap-2.5">
-                                <span className="text-[#C10510] shrink-0" aria-hidden="true">
-                                  —
-                                </span>
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
+                      {isOpen && (
+                        <div
+                          id={`${job.id}-details`}
+                          className="px-5 pb-5 sm:px-7 sm:pb-7 space-y-6"
+                        >
+                          <p className="text-sm sm:text-base text-[#181B1E]/85 leading-relaxed max-w-[68ch]">
+                            {job.summary}
+                          </p>
 
-                      {/* Poster: kept as a share asset, not the page's main content */}
-                      {job.posterImage && (
-                        <div className="pt-6 border-t border-[#111315]/12 flex flex-col sm:flex-row sm:items-center gap-4">
-                          <button
-                            type="button"
-                            onClick={() => setPosterOpen(job)}
-                            aria-label={`View the ${job.title} poster full size`}
-                            className="shrink-0 self-start w-16 rounded-lg overflow-hidden border border-[#111315]/15 bg-white cursor-pointer hover:border-[#111315]/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
-                          >
-                            <SafeImage
-                              src={job.posterImage}
-                              alt=""
-                              className="w-full h-auto"
-                            />
-                          </button>
-                          <div className="min-w-0 flex-1">
-                            <p className="text-sm font-semibold text-[#111315]">Know someone who would be a good fit?</p>
-                            <p className="text-sm text-[#181B1E]/75">
-                              Share this job on WhatsApp or Facebook.
-                            </p>
-                            <p
-                              role="status"
-                              className="text-xs font-semibold text-[#166534] min-h-[1rem] mt-1"
-                            >
-                              {shareNote}
-                            </p>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-                            <button
-                              type="button"
-                              onClick={() => handleShare(job)}
-                              className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors whitespace-nowrap cursor-pointer"
-                            >
-                              <Share2 className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
-                              <span>Share</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setPosterOpen(job)}
-                              className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors whitespace-nowrap cursor-pointer"
-                            >
-                              <ImageIcon className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
-                              <span>View poster</span>
-                            </button>
+                          {/* Apply actions come before the long lists */}
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
                             <a
-                              href={job.posterDownload ?? job.posterImage}
-                              download
-                              className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors whitespace-nowrap"
+                              href={job.whatsappHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] text-sm font-semibold text-white bg-[#E30613] hover:bg-[#C10510] rounded-xl transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315]"
                             >
-                              <Download className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
-                              <span>Download</span>
+                              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              <span className="tabular-nums">
+                                Apply on WhatsApp · {job.whatsappDisplay}
+                              </span>
                             </a>
+                            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+                              <a
+                                href={`tel:+230${job.whatsappDisplay.replace(/\s+/g, '')}`}
+                                className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors tabular-nums whitespace-nowrap"
+                              >
+                                <Phone className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
+                                <span>Call {job.whatsappDisplay}</span>
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => handleApplyOnline(job)}
+                                className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors whitespace-nowrap cursor-pointer"
+                              >
+                                <span>Apply online</span>
+                                <ArrowDown className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
+                              </button>
+                            </div>
                           </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-[#111315]/12">
+                            <div>
+                              <h4 className="text-sm font-bold text-[#111315] mb-3">
+                                Key responsibilities
+                              </h4>
+                              <ul className="space-y-2.5 text-sm text-[#181B1E]/85">
+                                {job.responsibilities.map((item) => (
+                                  <li key={item} className="flex items-start gap-2.5">
+                                    <span className="text-[#C10510] shrink-0" aria-hidden="true">
+                                      —
+                                    </span>
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-bold text-[#111315] mb-3">What we look for</h4>
+                              <ul className="space-y-2.5 text-sm text-[#181B1E]/85">
+                                {job.requirements.map((item) => (
+                                  <li key={item} className="flex items-start gap-2.5">
+                                    <span className="text-[#C10510] shrink-0" aria-hidden="true">
+                                      —
+                                    </span>
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+
+                          {/* Poster: kept as a share asset, not the page's main content */}
+                          {job.posterImage && (
+                            <div className="pt-6 border-t border-[#111315]/12 flex flex-col sm:flex-row sm:items-center gap-4">
+                              <button
+                                type="button"
+                                onClick={() => setPosterOpen(job)}
+                                aria-label={`View the ${job.title} poster full size`}
+                                className="shrink-0 self-start w-16 rounded-lg overflow-hidden border border-[#111315]/15 bg-white cursor-pointer hover:border-[#111315]/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E30613]"
+                              >
+                                <SafeImage
+                                  src={job.posterImage}
+                                  alt=""
+                                  className="w-full h-auto"
+                                />
+                              </button>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-sm font-semibold text-[#111315]">Know someone who would be a good fit?</p>
+                                <p className="text-sm text-[#181B1E]/75">
+                                  Share this job on WhatsApp or Facebook.
+                                </p>
+                                <p
+                                  role="status"
+                                  className="text-xs font-semibold text-[#166534] min-h-[1rem] mt-1"
+                                >
+                                  {shareNote}
+                                </p>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+                                <button
+                                  type="button"
+                                  onClick={() => handleShare(job)}
+                                  className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors whitespace-nowrap cursor-pointer"
+                                >
+                                  <Share2 className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
+                                  <span>Share</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setPosterOpen(job)}
+                                  className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors whitespace-nowrap cursor-pointer"
+                                >
+                                  <ImageIcon className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
+                                  <span>View poster</span>
+                                </button>
+                                <a
+                                  href={job.posterDownload ?? job.posterImage}
+                                  download
+                                  className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#111315] hover:text-[#C10510] transition-colors whitespace-nowrap"
+                                >
+                                  <Download className="w-4 h-4 text-[#C10510]" aria-hidden="true" />
+                                  <span>Download</span>
+                                </a>
+                              </div>
+                            </div>
+                          )}
                         </div>
                       )}
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+                    </article>
+                  );
+                })}
+              </div>
 
-          <p className="mt-5 text-sm text-[#181B1E]/80">
-            Do not see your role?{' '}
-            <button
-              type="button"
-              onClick={() => handleApplyOnline()}
-              className="font-semibold text-[#C10510] underline underline-offset-4 decoration-[#E30613]/40 hover:decoration-[#E30613] cursor-pointer"
-            >
-              Send a general application
-            </button>
-            .
-          </p>
-        </div>
-      </section>
-
-      {/* Life at RABEE */}
-      <section className="bg-white py-10 sm:py-14 lg:py-16" aria-labelledby="life-title">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-[0.03em] text-[#C10510] mb-2">Life at RABEE</p>
-          <h2
-            id="life-title"
-            className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111315] max-w-[28ch] text-balance"
-          >
-            Join a team that delivers, every day.
-          </h2>
-          <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {CAREER_HIGHLIGHTS.map((item) => {
-              const Icon = HIGHLIGHT_ICONS[item.id];
-              return (
-                <li
-                  key={item.id}
-                  className="rounded-2xl border border-[#111315]/12 bg-[#FFF8F6] p-5"
+              <p className="mt-5 text-sm text-[#181B1E]/80">
+                Do not see your role?{' '}
+                <button
+                  type="button"
+                  onClick={() => handleApplyOnline()}
+                  className="font-semibold text-[#C10510] underline underline-offset-4 decoration-[#E30613]/40 hover:decoration-[#E30613] cursor-pointer"
                 >
-                  <span
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white text-[#E30613] border border-[#E30613]/15"
-                    aria-hidden="true"
-                  >
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-[#111315]">{item.title}</h3>
-                  <p className="mt-1 text-sm text-[#181B1E]/80 leading-snug">{item.detail}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+                  Send a general application
+                </button>
+                .
+              </p>
+            </div>
+          </section>
+
+          {/* Life at RABEE */}
+          <section className="bg-white py-10 sm:py-14 lg:py-16" aria-labelledby="life-title">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <p className="text-xs font-semibold tracking-[0.03em] text-[#C10510] mb-2">Life at RABEE</p>
+              <h2
+                id="life-title"
+                className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111315] max-w-[28ch] text-balance"
+              >
+                Join a team that delivers, every day.
+              </h2>
+              <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                {CAREER_HIGHLIGHTS.map((item) => {
+                  const Icon = HIGHLIGHT_ICONS[item.id];
+                  return (
+                    <li
+                      key={item.id}
+                      className="rounded-2xl border border-[#111315]/12 bg-[#FFF8F6] p-5"
+                    >
+                      <span
+                        className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white text-[#E30613] border border-[#E30613]/15"
+                        aria-hidden="true"
+                      >
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <h3 className="mt-3 text-base font-bold text-[#111315]">{item.title}</h3>
+                      <p className="mt-1 text-sm text-[#181B1E]/80 leading-snug">{item.detail}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Online application */}
       <section
@@ -550,16 +556,42 @@ export default function Careers() {
             <p className="text-xs font-semibold tracking-[0.03em] text-[#C10510] mb-2">
               Apply online
             </p>
-            <h2
-              id="apply-title"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111315] text-balance"
+            {formOnly ? (
+              <>
+                <h1
+                  id="apply-title"
+                  className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111315] text-balance"
+                >
+                  Drive with <span className="text-[#E30613]">RABEE.</span>
+                </h1>
+                <p className="mt-3 text-base text-[#181B1E]/80 leading-relaxed">
+                  Fill in the form and the recruitment team will get back to you.{' '}
+                  <Link
+                    to="/careers"
+                    className="font-semibold text-[#C10510] hover:text-[#9A040C] underline underline-offset-2"
+                  >
+                    See the job details
+                  </Link>
+                </p>
+              </>
+            ) : (
+              <>
+                <h2
+                  id="apply-title"
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111315] text-balance"
+                >
+                  Prefer a form? It takes a minute.
+                </h2>
+                <p className="mt-3 text-base text-[#181B1E]/80 leading-relaxed">
+                  Choose your role and leave your number. The recruitment team will get back to you.
+                </p>
+              </>
+            )}
+            <div
+              className={`mt-5 pt-5 border-t border-[#111315]/12 text-sm text-[#181B1E]/80 space-y-3 ${
+                formOnly ? 'hidden lg:block' : ''
+              }`}
             >
-              Prefer a form? It takes a minute.
-            </h2>
-            <p className="mt-3 text-base text-[#181B1E]/80 leading-relaxed">
-              Choose your role and leave your number. The recruitment team will get back to you.
-            </p>
-            <div className="mt-5 pt-5 border-t border-[#111315]/12 text-sm text-[#181B1E]/80 space-y-3">
               <p className="font-semibold text-[#111315]">Faster: message us directly</p>
               <a
                 href={whatsappHref}

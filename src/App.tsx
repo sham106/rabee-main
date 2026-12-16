@@ -45,7 +45,8 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
-              <Route path="/careers" element={<Careers />} />
+              <Route path="/careers" element={<Careers key="careers" />} />
+              <Route path="/careers/apply" element={<Careers key="apply" formOnly />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/pickup" element={<SchedulePickup />} />
               <Route path="/business" element={<BusinessDelivery />} />
