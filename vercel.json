@@ -8,6 +8,10 @@
       "destination": "/api"
     },
     {
+      "source": "/careers",
+      "destination": "/careers/index.html"
+    },
+    {
       "source": "/((?!api/|assets/|src/assets/).*)",
       "destination": "/index.html"
     }

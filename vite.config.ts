@@ -4,6 +4,54 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const SITE_URL = 'https://www.rabeeltd.com';
+
+/**
+ * Facebook and WhatsApp read link previews from the raw HTML without running JavaScript, so a
+ * page that needs its own preview gets its own copy of index.html. Served at /careers by vercel.json.
+ */
+const CAREERS_PREVIEW = {
+  url: `${SITE_URL}/careers`,
+  title: 'Now hiring: Freelance Delivery Drivers | RABEE LTD',
+  description:
+    'Deliver parcels across Mauritius with your own car. Flexible days, paid per parcel. Apply online in a minute.',
+  image: `${SITE_URL}/assets/aistudio/careers_driver_share.jpg`,
+  imageAlt: 'RABEE LTD is hiring freelance delivery drivers across Mauritius',
+};
+
+function buildCareersHtml(html: string): string {
+  const { url, title, description, image, imageAlt } = CAREERS_PREVIEW;
+  const replaceTag = (source: string, pattern: RegExp, tag: string) => {
+    if (!pattern.test(source)) throw new Error(`Careers preview: no match for ${pattern}`);
+    return source.replace(pattern, tag);
+  };
+  let page = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  for (const [attribute, name, content] of [
+    ['name', 'description', description],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', description],
+  ]) {
+    page = replaceTag(
+      page,
+      new RegExp(`<meta\\s+${attribute}="${name}"[^>]*>`),
+      `<meta ${attribute}="${name}" content="${content}" />`
+    );
+  }
+  const extraTags = [
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    '<meta property="og:image:type" content="image/jpeg" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    `<meta property="og:image:alt" content="${imageAlt}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+  ];
+  return replaceTag(page, /\s*<\/head>/, `\n    ${extraTags.join('\n    ')}\n  </head>`);
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
@@ -25,6 +73,19 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+        },
+      },
+      {
+        name: 'careers-link-preview',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const html = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+          fs.mkdirSync(path.join(distDir, 'careers'), {recursive: true});
+          fs.writeFileSync(path.join(distDir, 'careers', 'index.html'), buildCareersHtml(html));
         },
       },
     ],

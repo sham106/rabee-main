@@ -43,6 +43,7 @@ interface JobApplicationValues {
 }
 
 const GENERAL_APPLICATION = 'General Application';
+const CAR_LICENCE = 'Private Car / Light Van Licence';
 
 const HIGHLIGHT_ICONS = {
   coverage: MapPinned,
@@ -102,7 +103,7 @@ export default function Careers() {
       phone: '',
       email: '',
       region: MAURITIUS_REGIONS[0],
-      licenceType: 'Motorcycle Licence (Own Bike)',
+      licenceType: CAR_LICENCE,
       notes: '',
     },
   });
@@ -205,7 +206,7 @@ export default function Careers() {
           phone: '',
           email: '',
           region: MAURITIUS_REGIONS[0],
-          licenceType: 'Motorcycle Licence (Own Bike)',
+          licenceType: CAR_LICENCE,
           notes: '',
         });
         return;
@@ -262,10 +263,10 @@ export default function Careers() {
             id="careers-title"
             className="mt-4 max-w-[18ch] text-[clamp(2.1rem,6vw,3.5rem)] leading-[1.05] tracking-[-0.03em] font-bold text-[#111315] text-balance"
           >
-            Ride with the team that <span className="text-[#E30613]">delivers Mauritius.</span>
+            Drive with the team that <span className="text-[#E30613]">delivers Mauritius.</span>
           </h1>
           <p className="mt-4 max-w-[52ch] text-[15px] sm:text-base text-[#181B1E]/80 leading-relaxed">
-            We are hiring dependable delivery riders for door-to-door routes across the island. The
+            We are hiring freelance delivery drivers for routes across the island. The
             quickest way to apply is a message on WhatsApp.
           </p>
 
@@ -444,7 +445,7 @@ export default function Careers() {
                             />
                           </button>
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-semibold text-[#111315]">Know someone who rides?</p>
+                            <p className="text-sm font-semibold text-[#111315]">Know someone who would be a good fit?</p>
                             <p className="text-sm text-[#181B1E]/75">
                               Share this job on WhatsApp or Facebook.
                             </p>
@@ -735,7 +736,7 @@ export default function Careers() {
                       <option value="Motorcycle Licence (Seeking Company Vehicle)">
                         Motorcycle licence (need company vehicle)
                       </option>
-                      <option value="Private Car / Light Van Licence">
+                      <option value={CAR_LICENCE}>
                         Private car / light van licence
                       </option>
                       <option value="Not Applicable (Non-Driving Role)">

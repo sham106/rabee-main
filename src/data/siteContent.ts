@@ -19,24 +19,20 @@ export interface ValueItem {
 
 // Imported as modules so Vite bundles and hashes them. Raw '/src/...' URL strings only
 // resolve in the dev server and 404 in a production build.
-import leMorneImg from '../assets/images/le_morne_mauritius.webp';
+import doorstepDeliveryImg from '../assets/images/doorstep_delivery.webp';
 import parcelHandoverImg from '../assets/images/parcel_handover.webp';
 import vanLoadingImg from '../assets/images/van_loading.webp';
 import vanReadyImg from '../assets/images/van_ready.webp';
-import vanCutoutImg from '../assets/images/rabee_van_cutout.webp';
 
 export const SITE_IMAGES = {
   heroStudioVan: '/assets/aistudio/1796378533375_546f9840.jpg',
-  /** Le Morne, Mauritius. By dronepicr, CC BY 2.0: keep the credit in PublicFooter while this is used. */
-  heroIsland: leMorneImg,
-  /** Transparent background; the van is cut off on its right, so keep that side against an edge. */
-  vanCutout: vanCutoutImg,
+  doorstepDelivery: doorstepDeliveryImg,
   vanReady: vanReadyImg,
   vanLoading: vanLoadingImg,
   parcelHandover: parcelHandoverImg,
   // Web-optimised copy for display; the full-resolution PNG is offered as a download.
-  careersRiderPoster: '/assets/aistudio/careers_rider_poster.webp',
-  careersRiderPosterDownload: '/assets/aistudio/image_bbcce0b1.png',
+  careersDriverPoster: '/assets/aistudio/careers_driver_poster.webp',
+  careersDriverPosterDownload: '/assets/aistudio/careers_driver_poster.jpg',
 } as const;
 
 export const PUBLIC_NAV_LINKS = [
@@ -71,9 +67,9 @@ export const QUICK_ACTIONS = [
     to: '/business',
   },
   {
-    id: 'rider',
-    title: 'Become a Rider',
-    description: 'We are hiring riders across Mauritius. Apply online.',
+    id: 'driver',
+    title: 'Become a Driver',
+    description: 'Own a car? Deliver parcels across Mauritius. Apply online.',
     to: '/careers#apply',
   },
 ] as const;
@@ -258,45 +254,40 @@ export const CAREER_HIGHLIGHTS = [
   { id: 'coverage', title: 'Nationwide coverage', detail: 'Routes across the whole island, coast to highlands.' },
   { id: 'reliable', title: 'Fast & reliable', detail: 'Punctual dispatch and on-time doorstep handovers.' },
   { id: 'secure', title: 'Safe & secure deliveries', detail: 'Every parcel protected from pickup to doorstep.' },
-  { id: 'team', title: 'A team that delivers', detail: 'Work alongside coordinators and riders who back each other.' },
+  { id: 'team', title: 'A team that delivers', detail: 'Work alongside coordinators and drivers who back each other.' },
 ] as const;
 
 export const CAREER_OPENINGS: CareerOpening[] = [
+  // Wording follows the client's 'Freelance Delivery Drivers' poster.
   {
-    id: 'delivery-rider',
+    id: 'freelance-driver',
     index: '01',
-    title: 'Delivery Rider',
-    headline: 'Riders for Delivery Across Mauritius',
+    title: 'Freelance Delivery Driver',
+    headline: 'Freelance Delivery Drivers',
     department: 'Field Operations',
-    employmentType: 'FulL-TIME / PART-TIME',
+    employmentType: 'FREELANCE',
     location: 'Island-Wide, Mauritius',
     whatsappDisplay: '5253 2191',
     whatsappHref:
-      'https://wa.me/23052532191?text=Hello%20RABEE%2C%20I%20would%20like%20to%20apply%20for%20the%20Delivery%20Rider%20position.',
+      'https://wa.me/23052532191?text=Hello%20RABEE%2C%20I%20would%20like%20to%20apply%20for%20the%20Freelance%20Delivery%20Driver%20position.',
     summary:
-      "Join Mauritius's leading delivery company—pioneer in door-to-door parcel delivery across the island. We are hiring dependable delivery riders ready to collect parcels quickly and complete courteous doorstep handovers on schedule.",
+      'Deliver parcels across Mauritius with your own car. Work on the days that suit you and get paid for each parcel you deliver.',
     responsibilities: [
-      'Collect and deliver parcels accurately directly to customer doors across assigned Mauritius routes',
-      'Maintain punctual dispatch times and protect parcel condition throughout transit',
-      'Verify parcel payment readiness on arrival using the mobile RABEE Driver Portal',
-      'Communicate politely and clearly with recipients and RABEE dispatch coordinators',
+      'Deliver parcels to customers across Mauritius',
+      'Follow a planned stop list for each run',
+      'Arrive on time and handle every parcel with care',
     ],
     requirements: [
-      'Valid Mauritian motorcycle or light-vehicle driving licence with a clean safety record',
-      'Good knowledge of regional roads, towns, and residential areas across Mauritius',
-      'Android or iOS smartphone for route coordination and barcode payment scanning',
-      'Punctual, trustworthy, and courteous attitude at every doorstep interaction',
+      'Your own car',
+      'Valid driving licence',
+      'Smartphone with WhatsApp',
+      'Punctual and careful',
     ],
-    facts: [
-      'Full-time/ Part-time',
-      'Island-wide routes',
-      'Motorcycle or light-vehicle licence',
-      'Smartphone needed',
-    ],
-    posterImage: SITE_IMAGES.careersRiderPoster,
-    posterDownload: SITE_IMAGES.careersRiderPosterDownload,
+    facts: ['Flexible days', 'Paid per parcel', 'Clear routes', 'Own car needed'],
+    posterImage: SITE_IMAGES.careersDriverPoster,
+    posterDownload: SITE_IMAGES.careersDriverPosterDownload,
     posterAlt:
-      'RABEE LTD recruitment poster: Riders for Delivery Across Mauritius, WhatsApp 52532191',
+      'RABEE LTD recruitment poster: Now hiring freelance delivery drivers across Mauritius, call or WhatsApp 52532191',
   },
 ];
 

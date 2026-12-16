@@ -28,22 +28,13 @@ const ACTION_ICONS = {
       />
     </svg>
   ),
-  rider: (
+  driver: (
     <svg {...iconProps}>
-      <rect x="2" y="9" width="17" height="14" rx="2" />
-      <path d="M3 36c0-6 4-10 10-10h11c1 0 1.6.6 1.6 1.6V33H33v4H3Z" />
-      <path
-        d="M25.5 9.5H31l6.5 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="11" cy="37.5" r="6.5" stroke="#fff" strokeWidth="2" />
-      <circle cx="39" cy="37.5" r="6.5" stroke="#fff" strokeWidth="2" />
-      <circle cx="11" cy="37.5" r="1.9" fill="#fff" />
-      <circle cx="39" cy="37.5" r="1.9" fill="#fff" />
+      <path d="M13.6 9h20.8a4 4 0 0 1 3.8 2.8L41.3 21A6 6 0 0 1 45 26.6V36a2 2 0 0 1-2 2h-1.5v2.5A2.5 2.5 0 0 1 39 43h-2a2.5 2.5 0 0 1-2.5-2.5V38h-21v2.5A2.5 2.5 0 0 1 11 43H9a2.5 2.5 0 0 1-2.5-2.5V38H5a2 2 0 0 1-2-2v-9.4A6 6 0 0 1 6.7 21l3.1-9.2A4 4 0 0 1 13.6 9Z" />
+      <path d="M14.5 13.5h19l2.4 7H12.1Z" fill="#fff" />
+      <circle cx="11.5" cy="29" r="3" fill="#fff" />
+      <circle cx="36.5" cy="29" r="3" fill="#fff" />
+      <path d="M19 31.5h10" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   ),
 } as const;
